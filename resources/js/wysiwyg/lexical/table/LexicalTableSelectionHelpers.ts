@@ -1452,19 +1452,7 @@ function $handleArrowKey(
       return false;
     }
 
-    let edgeSelectionRect;
-    if (anchor.type === 'element') {
-      edgeSelectionRect = anchorDOM.getBoundingClientRect();
-    } else {
-      const domSelection = window.getSelection();
-      if (domSelection === null || domSelection.rangeCount === 0) {
-        return false;
-      }
-
-      const range = domSelection.getRangeAt(0);
-      edgeSelectionRect = range.getBoundingClientRect();
-    }
-
+    const edgeSelectionRect = measureCursorPositionAtSelection() || anchorDOM.getBoundingClientRect();
     const edgeChild =
       direction === 'up'
         ? anchorCellNode.getFirstChild()
@@ -1568,6 +1556,61 @@ function $handleArrowKey(
   }
 
   return false;
+}
+
+/**
+ * Attempt to get a DOMRect for the current selection cursor position.
+ */
+function measureCursorPositionAtSelection(): DOMRect|null {
+  const domSelection = window.getSelection();
+  if (domSelection === null || domSelection.rangeCount === 0) {
+    return null;
+  }
+
+  const range = domSelection.getRangeAt(0);
+  const rangeRect = range.getBoundingClientRect();
+  if (rangeRect.top === 0 && rangeRect.left === 0) {
+    return measureCursorPositionInElementAtSelection(domSelection);
+  }
+
+  return rangeRect;
+}
+
+/**
+ * Attempt to get a DOMRect for the current cursor position within an element.
+ * This is needed since, unlike for a text node, an element selection may just
+ * return an empty DOMRect, so we insert and use a temporary marker to measure
+ * the selection position instead.
+ */
+function measureCursorPositionInElementAtSelection(selection: Selection): DOMRect|null {
+  if (!selection.rangeCount || !selection.isCollapsed) return null;
+
+  const marker = document.createElement("span");
+  marker.setAttribute("aria-hidden", "true");
+  marker.style.cssText =
+      "display:inline-block;width:0;height:1em;padding:0;margin:0;" +
+      "border:0;vertical-align:baseline;pointer-events:none;";
+
+  const range = selection.getRangeAt(0);
+  const insertion = range.cloneRange();
+  insertion.insertNode(marker);
+
+  const measured = marker.getBoundingClientRect();
+
+  const restore = document.createRange();
+  restore.setStartBefore(marker);
+  restore.collapse(true);
+
+  marker.remove();
+
+  selection.removeAllRanges();
+  selection.addRange(restore);
+
+  if (measured.left === 0 && measured.top === 0) {
+    return null;
+  }
+
+  return measured;
 }
 
 function stopEvent(event: Event) {
