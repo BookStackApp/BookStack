@@ -1679,7 +1679,10 @@ function $isExitingTableTextAnchor(
     hasValidOffset &&
     (direction === 'backward'
       ? parentNode.getPreviousSibling() === null
-      : parentNode.getNextSibling() === null)
+      : parentNode.getNextSibling() === null) &&
+    (direction === 'backward'
+      ? anchorNode.getPreviousSibling() === null
+      : anchorNode.getNextSibling() === null)
   );
 }
 
