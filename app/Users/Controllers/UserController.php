@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace BookStack\Users\Controllers;
 
 use BookStack\Access\SocialDriverManager;
@@ -15,11 +17,13 @@ use BookStack\Users\Queries\UsersAllPaginatedAndSorted;
 use BookStack\Users\UserRepo;
 use BookStack\Util\SimpleListOptions;
 use Exception;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class UserController extends Controller
 {
@@ -32,7 +36,7 @@ class UserController extends Controller
     /**
      * Display a listing of the users.
      */
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $this->checkPermission(Permission::UsersManage);
 
@@ -58,7 +62,7 @@ class UserController extends Controller
     /**
      * Show the form for creating a new user.
      */
-    public function create()
+    public function create(): View
     {
         $this->checkPermission(Permission::UsersManage);
         $authMethod = config('auth.method');
@@ -73,7 +77,7 @@ class UserController extends Controller
      *
      * @throws ValidationException
      */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $this->checkPermission(Permission::UsersManage);
 
@@ -111,11 +115,11 @@ class UserController extends Controller
     /**
      * Show the form for editing the specified user.
      */
-    public function edit(int $id, SocialDriverManager $socialDriverManager)
+    public function edit(SocialDriverManager $socialDriverManager, string $id): View
     {
         $this->checkPermission(Permission::UsersManage);
 
-        $user = $this->userRepo->getById($id);
+        $user = $this->userRepo->getById(intval($id));
         $user->load(['apiTokens', 'mfaValues']);
         $authMethod = ($user->system_name) ? 'system' : config('auth.method');
 
@@ -140,7 +144,7 @@ class UserController extends Controller
      * @throws ImageUploadException
      * @throws ValidationException
      */
-    public function update(Request $request, int $id)
+    public function update(Request $request, string $id): RedirectResponse
     {
         $this->preventAccessInDemoMode();
         $this->checkPermission(Permission::UsersManage);
@@ -157,7 +161,7 @@ class UserController extends Controller
             'profile_image'    => array_merge(['nullable'], $this->getImageValidationRules()),
         ]);
 
-        $user = $this->userRepo->getById($id);
+        $user = $this->userRepo->getById(intval($id));
         $this->userRepo->update($user, $validated, true);
 
         // Save profile image if in request
@@ -182,11 +186,11 @@ class UserController extends Controller
     /**
      * Show the user delete page.
      */
-    public function delete(int $id)
+    public function delete(string $id): View
     {
         $this->checkPermission(Permission::UsersManage);
 
-        $user = $this->userRepo->getById($id);
+        $user = $this->userRepo->getById(intval($id));
         $this->setPageTitle(trans('settings.users_delete_named', ['userName' => $user->name]));
 
         return view('users.delete', ['user' => $user]);
@@ -197,12 +201,12 @@ class UserController extends Controller
      *
      * @throws Exception
      */
-    public function destroy(Request $request, int $id)
+    public function destroy(Request $request, string $id): RedirectResponse
     {
         $this->preventAccessInDemoMode();
         $this->checkPermission(Permission::UsersManage);
 
-        $user = $this->userRepo->getById($id);
+        $user = $this->userRepo->getById(intval($id));
         $newOwnerId = intval($request->input('new_owner_id')) ?: null;
 
         $this->userRepo->destroy($user, $newOwnerId);
@@ -213,12 +217,12 @@ class UserController extends Controller
     /**
      * Reset MFA for the specified user.
      */
-    public function resetMfa(Request $request, int $id)
+    public function resetMfa(string $id): RedirectResponse
     {
         $this->preventAccessInDemoMode();
         $this->checkPermission(Permission::UsersManage);
 
-        $user = $this->userRepo->getById($id);
+        $user = $this->userRepo->getById(intval($id));
         $user->mfaValues()->delete();
 
         $this->logActivity(ActivityType::USER_MFA_RESET, $user);

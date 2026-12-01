@@ -455,4 +455,10 @@ class UserManagementTest extends TestCase
         $this->assertFileDoesNotExist(public_path($image->path));
         $this->assertEquals(0, $user->image_id);
     }
+
+    public function test_user_access_with_string_id_results_in_404()
+    {
+        $resp = $this->asAdmin()->get('/settings/users/beans');
+        $resp->assertStatus(404);
+    }
 }

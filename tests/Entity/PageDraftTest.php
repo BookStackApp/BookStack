@@ -20,6 +20,13 @@ class PageDraftTest extends TestCase
         $this->pageRepo = app()->make(PageRepo::class);
     }
 
+    public function test_page_draft_access_with_string_id_results_in_404()
+    {
+        $book = $this->entities->book();
+        $resp = $this->asEditor()->get($book->getUrl('/draft/cat'));
+        $resp->assertStatus(404);
+    }
+
     public function test_draft_content_shows_if_available()
     {
         $addedContent = '<p>test message content</p>';
