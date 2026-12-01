@@ -114,7 +114,7 @@ export function focusEditor(editor: LexicalEditor): void {
         }
 
         if ($isSingleSelectableNode(selection?.getNodes() || [])) {
-            editor._rootElement?.focus();
+            editor._rootElement?.focus({ preventScroll: true });
         }
     });
     editor.commitUpdates();
