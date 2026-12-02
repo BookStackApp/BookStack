@@ -25,20 +25,23 @@ class UpdatePageEditorCommandTest extends TestCase
             ->expectsOutputToContain('- WYSIWYG (legacy): 1 pages')
             ->expectsOutputToContain("- WYSIWYG (new):    {$expectedNewCount} pages")
             ->expectsOutputToContain('- Markdown:         1 pages')
-            ->expectsQuestion('What editor would you like to set as the default?', 'Exit with no change');
+            ->expectsQuestion('What editor would you like to set as the default?', 'Exit with no change')
+            ->assertExitCode(0);
     }
 
     public function test_it_confirms_existing_default()
     {
         $this->artisan('bookstack:update-page-editor')
             ->expectsOutputToContain('Current Default: WYSIWYG (new)')
-            ->expectsQuestion('What editor would you like to set as the default?', 'Exit with no change');
+            ->expectsQuestion('What editor would you like to set as the default?', 'Exit with no change')
+            ->assertExitCode(0);
 
         setting()->put('app-editor', PageEditorType::Markdown->value);
 
         $this->artisan('bookstack:update-page-editor')
             ->expectsOutputToContain('Current Default: Markdown')
-            ->expectsQuestion('What editor would you like to set as the default?', 'Exit with no change');
+            ->expectsQuestion('What editor would you like to set as the default?', 'Exit with no change')
+            ->assertExitCode(0);
     }
 
     public function test_it_updates_the_default_editor_setting()
@@ -47,7 +50,8 @@ class UpdatePageEditorCommandTest extends TestCase
 
         $this->artisan('bookstack:update-page-editor')
             ->expectsOutputToContain('Current Default: WYSIWYG (new)')
-            ->expectsQuestion('What editor would you like to set as the default?', 'Markdown');
+            ->expectsQuestion('What editor would you like to set as the default?', 'Markdown')
+            ->assertExitCode(0);
 
         $this->assertEquals('markdown', setting('app-editor'));
     }

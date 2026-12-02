@@ -88,7 +88,7 @@ class ZipExportValidatorTest extends TestCase
         $results = $validator->validate();
         $this->assertCount(1, $results);
 
-        $this->assertEquals('The file needs to reference a file of type image/jpg,image/jpeg,image/png,image/gif,image/webp,image/avif, found text/plain.', $results['page.images.0.file']);
+        $this->assertEquals('The file needs to reference a file of type image/jpg,image/jpeg,image/png,image/apng,image/gif,image/webp,image/avif, found text/plain.', $results['page.images.0.file']);
     }
 
     public function test_page_link_attachments_cant_be_data_or_js()
@@ -129,7 +129,7 @@ class ZipExportValidatorTest extends TestCase
         $results = $validator->validate();
         $this->assertCount(1, $results);
 
-        $this->assertEquals('The cover needs to reference a file of type image/jpg,image/jpeg,image/png,image/gif,image/webp,image/avif, found text/plain.', $results['book.cover']);
+        $this->assertEquals('The cover needs to reference a file of type image/jpg,image/jpeg,image/png,image/apng,image/gif,image/webp,image/avif, found text/plain.', $results['book.cover']);
     }
 
     public function test_file_references_total_size_must_be_within_a_reasonable_limit_related_to_app_upload_size_limit()

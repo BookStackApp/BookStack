@@ -20,7 +20,7 @@
         "dompdf/dompdf": "^3.1",
         "ezyang/htmlpurifier": "^4.19",
         "guzzlehttp/guzzle": "^7.4",
-        "intervention/image": "^3.5",
+        "intervention/image": "^4.2.2",
         "knplabs/knp-snappy": "^1.5",
         "laravel/framework": "^v13.35.0",
         "laravel/socialite": "^5.10",
