@@ -121,6 +121,7 @@ export async function show(drawioUrl: string, onInitCallback: () => Promise<stri
     iFrame.setAttribute('frameborder', '0');
     window.addEventListener('message', drawReceive);
     iFrame.setAttribute('src', drawioUrl);
+    iFrame.setAttribute('referrerpolicy', 'no-referrer');
     iFrame.setAttribute('class', 'fullscreen');
     iFrame.style.backgroundColor = '#FFFFFF';
     document.body.appendChild(iFrame);
