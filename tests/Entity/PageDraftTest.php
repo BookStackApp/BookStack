@@ -3,9 +3,9 @@
 namespace Tests\Entity;
 
 use BookStack\Entities\Models\Page;
-use BookStack\Entities\Models\PageRevision;
 use BookStack\Entities\Repos\PageRepo;
 use BookStack\Exceptions\PermissionsException;
+use BookStack\Permissions\Permission;
 use Tests\TestCase;
 
 class PageDraftTest extends TestCase
@@ -119,18 +119,68 @@ class PageDraftTest extends TestCase
         $editor = $this->users->editor();
         $page = $this->entities->page();
 
-        $this->actingAs($admin)->put('/ajax/page/' . $page->id . '/save-draft', [
+        $this->actingAs($admin)->put("/ajax/page/{$page->id}/save-draft", [
             'name' => $page->name,
             'html' => '<p>updated draft</p>',
         ]);
 
-        $resp = $this->actingAs($editor)->put('/ajax/page/' . $page->id . '/save-draft', [
+        $resp = $this->actingAs($editor)->put("/ajax/page/{$page->id}/save-draft", [
             'name' => $page->name,
             'html' => '<p>updated draft again</p>',
         ]);
 
         $resp->assertJson([
             'warning' => 'Admin has started editing this page in the last 60 minutes. Take care not to overwrite each other\'s updates!',
+        ]);
+    }
+
+    public function test_draft_save_responds_with_401_if_saved_as_guest()
+    {
+        $this->permissions->makeAppPublic();
+        $guest = $this->users->guest();
+        $this->permissions->grantUserRolePermissions($guest, [Permission::PageUpdateAll]);
+        $page = $this->entities->page();
+
+        $resp = $this->put("/ajax/page/{$page->id}/save-draft", [
+            'name' => $page->name,
+            'html' => '<p>updated draft</p>',
+        ]);
+        $resp->assertStatus(401);
+        $resp->assertJson([
+            'message' => 'Guests cannot save drafts',
+        ]);
+    }
+
+    public function test_draft_save_responds_with_401_if_saved_as_guest_even_if_not_visible()
+    {
+        $this->permissions->makeAppPublic();
+        $guest = $this->users->guest();
+        $this->permissions->grantUserRolePermissions($guest, [Permission::PageUpdateAll]);
+        $page = $this->entities->page();
+        $this->permissions->disableEntityInheritedPermissions($page);
+
+        $resp = $this->put("/ajax/page/{$page->id}/save-draft", [
+            'name' => $page->name,
+            'html' => '<p>updated draft</p>',
+        ]);
+        $resp->assertStatus(401);
+        $resp->assertJson([
+            'message' => 'Guests cannot save drafts',
+        ]);
+    }
+
+    public function test_draft_save_responds_with_401_if_saved_as_guest_even_if_lacking_page_update_permission()
+    {
+        $this->permissions->makeAppPublic();
+        $page = $this->entities->page();
+
+        $resp = $this->put("/ajax/page/{$page->id}/save-draft", [
+            'name' => $page->name,
+            'html' => '<p>updated draft</p>',
+        ]);
+        $resp->assertStatus(401);
+        $resp->assertJson([
+            'message' => 'Guests cannot save drafts',
         ]);
     }
 

@@ -240,12 +240,12 @@ class PageController extends Controller
      */
     public function saveDraft(Request $request, string $pageId): JsonResponse
     {
-        $page = $this->queries->findVisibleByIdOrFail(intval($pageId));
-        $this->checkOwnablePermission(Permission::PageUpdate, $page);
-
         if (!$this->isSignedIn()) {
             return $this->jsonError(trans('errors.guests_cannot_save_drafts'), 401);
         }
+
+        $page = $this->queries->findVisibleByIdOrFail(intval($pageId));
+        $this->checkOwnablePermission(Permission::PageUpdate, $page);
 
         if ($page->draft) {
             $this->ensureDraftAccess($page);
