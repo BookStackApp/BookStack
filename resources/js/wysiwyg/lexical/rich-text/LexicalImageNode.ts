@@ -193,7 +193,6 @@ export class ImageNode extends ElementNode {
                             width: element.getAttribute('width') || '',
                         }
 
-                        console.log(options);
                         const node = new ImageNode(src, options);
                         node.setAlignment(extractAlignmentFromElement(element));
 
