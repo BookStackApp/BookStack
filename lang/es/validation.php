@@ -112,6 +112,7 @@ return [
     'zip_file_mime' => 'El :attribute necesita hacer referencia a un archivo de tipo :validTypes, encontrado :foundType.',
     'zip_model_expected' => 'Se esperaba un objeto de datos, pero se encontró ":type".',
     'zip_unique' => 'El :attribute debe ser único para el tipo de objeto dentro del ZIP.',
+    'zip_files_total_size' => 'El tamaño total de todos los archivos en la importación no debe ser superior a :size MB',
 
     // Custom validation lines
     'custom' => [

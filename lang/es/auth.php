@@ -84,6 +84,10 @@ return [
     'user_invite_page_confirm_button' => 'Confirmar Contraseña',
     'user_invite_success_login' => 'Contraseña guardada, ¡ahora debería ser capaz de iniciar sesión usando su contraseña establecida para acceder a :appName!',
 
+    // Session
+    'session_refreshing' => 'Actualizando sesión...',
+    'session_refreshing_desc' => 'Tu inicio de sesión está siendo actualizado. Esta pestaña debe cerrarse automáticamente una vez completada.',
+
     // Multi-factor Authentication
     'mfa_setup' => 'Configurar Autenticación en Dos Pasos',
     'mfa_setup_desc' => 'La autenticación en dos pasos añade una capa de seguridad adicional a tu cuenta de usuario.',

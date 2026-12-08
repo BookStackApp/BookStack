@@ -84,8 +84,8 @@ return [
     'status_inactive' => 'Inaktív',
     'never' => 'Soha',
     'none' => 'Egyik sem',
-    'move_left' => 'Move Left',
-    'move_right' => 'Move Right',
+    'move_left' => 'Mozgás balra',
+    'move_right' => 'Mozgás jobbra',
 
     // Header
     'homepage' => 'Kezdőlap',

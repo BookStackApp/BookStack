@@ -21,9 +21,9 @@ return [
     'username' => 'Felhasználónév',
     'email' => 'Email',
     'password' => 'Jelszó',
-    'password_new' => 'New Password',
-    'password_new_confirm' => 'Confirm New Password',
-    'password_current' => 'Confirm Current Password',
+    'password_new' => 'Új jelszó',
+    'password_new_confirm' => 'Új jelszó megerősítése',
+    'password_current' => 'Jelenlegi jelszó megerősítése',
     'password_confirm' => 'Jelszó megerősítése',
     'password_hint' => 'Legalább 8 karakter hosszú legyen',
     'forgot_password' => 'Elfelejtett jelszó?',
@@ -83,6 +83,10 @@ return [
     'user_invite_page_text' => 'A fiók véglegesítéséhez és a hozzáféréshez be kell állítania egy jelszót ami a(z) :appName weboldalon lesz használva a bejelentkezéshez.',
     'user_invite_page_confirm_button' => 'Jelszó megerősítése',
     'user_invite_success_login' => 'Jelszó beállítva. Most már be tud jelentkezni a beállított jelszóval a(z) :appName rendszerbe!',
+
+    // Session
+    'session_refreshing' => 'Munkamenet meghosszabbítása...',
+    'session_refreshing_desc' => 'A munkamenete meghosszabbítás alatt van. Ez a lap automatikusan be fog záródni, amint végzett.',
 
     // Multi-factor Authentication
     'mfa_setup' => 'Többlépcsős azonosítás beállítása',
