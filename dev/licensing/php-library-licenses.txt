@@ -493,7 +493,6 @@ Link: https://github.com/ramsey/collection.git
 ramsey/uuid
 License: MIT
 License File: vendor/ramsey/uuid/LICENSE
-Copyright: Copyright (c) 2012-2025 Ben Ramsey <***@*********.***>
 Source: https://github.com/ramsey/uuid.git
 Link: https://github.com/ramsey/uuid.git
 -----------
@@ -702,6 +701,13 @@ License: MIT
 License File: vendor/symfony/polyfill-php85/LICENSE
 Copyright: Copyright (c) 2025-present Fabien Potencier
 Source: https://github.com/symfony/polyfill-php85.git
+Link: https://symfony.com
+-----------
+symfony/polyfill-php86
+License: MIT
+License File: vendor/symfony/polyfill-php86/LICENSE
+Copyright: Copyright (c) 2025-present Fabien Potencier
+Source: https://github.com/symfony/polyfill-php86.git
 Link: https://symfony.com
 -----------
 symfony/polyfill-time

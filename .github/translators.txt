@@ -177,7 +177,7 @@ Alexander Predl (Harveyhase68) :: German
 Rem (Rem9000) :: Dutch
 Michał Stelmach (stelmach-web) :: Polish
 arniom :: French
-REMOVED_USER :: French; German; Dutch; Portuguese, Brazilian; Portuguese; Turkish; Danish; 
+REMOVED_USER :: French; German; Dutch; Portuguese, Brazilian; Portuguese; Turkish; Danish; German Informal; 
 林祖年 (contagion) :: Chinese Traditional
 Siamak Guodarzi (siamakgoudarzi88) :: Persian
 Lis Maestrelo (lismtrl) :: Portuguese, Brazilian
@@ -558,3 +558,10 @@ Luca (luca90043) :: German
 AlwaleedAlwabel (Nick390) :: Arabic
 kpfurtak :: Polish
 Jonatan Nyberg (NickWick) :: Swedish
+Emrullah Ertürk (erturk.emrullah) :: Turkish
+Michael Bohn (mjbohn) :: German Informal
+Nero978 :: Chinese Simplified
+Mehdi Daneshvar (m.daneshvar1367) :: Persian
+Daniel Nylander (yeagersthlm) :: Swedish
+Christian (Kenny2k8) :: Dutch; German
+Fjm Yasushi (fjm10) :: Japanese
