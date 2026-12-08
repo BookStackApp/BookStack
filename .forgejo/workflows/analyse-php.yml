@@ -16,13 +16,13 @@ jobs:
     container:
       image: docker.io/library/node:24-trixie
     steps:
-    - uses: https://code.forgejo.org/actions/checkout@v6
+    - uses: https://code.forgejo.org/actions/checkout@v7
 
     - name: Setup PHP
       uses: https://github.com/shivammathur/setup-php@v2
       with:
-        php-version: 8.5
-        extensions: gd, mbstring, json, curl, xml, dom, mysql, ldap
+        php-version: 8.6
+        extensions: gd, mbstring, curl, xml, dom, mysql, ldap
 
     - name: Get Composer Cache Directory
       id: composer-cache
@@ -30,10 +30,10 @@ jobs:
         echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
 
     - name: Cache composer packages
-      uses: https://code.forgejo.org/actions/cache@v5
+      uses: https://code.forgejo.org/actions/cache@v6
       with:
         path: ${{ steps.composer-cache.outputs.dir }}
-        key: ${{ runner.os }}-composer-8.5
+        key: ${{ runner.os }}-composer-8.6
         restore-keys: ${{ runner.os }}-composer-
 
     - name: Install composer dependencies

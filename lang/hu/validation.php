@@ -16,7 +16,7 @@ return [
     'alpha_num'            => 'A(z) :attribute csak betűket és számokat tartalmazhat.',
     'array'                => 'A(z) :attribute tömb kell legyen.',
     'backup_codes'         => 'A megadott kód érvénytelen, vagy már felhasználták.',
-    'base64_uri_mime'      => 'The :attribute must be a valid base64 URI containing data of :mime mime type.',
+    'base64_uri_mime'      => 'A(z) :attribute érvényes base64 URI kell legyen, amely :mime mime típusú adatot tartalmaz.',
     'before'               => 'A(z) :attribute objektumnak egy :date előtti dátumnak kell lennie.',
     'between'              => [
         'numeric' => 'A(z) :attribute értékének :min és :max között kell lennie.',
@@ -26,7 +26,7 @@ return [
     ],
     'boolean'              => 'A(z) :attribute mezőnek igaznak vagy hamisnak kell lennie.',
     'confirmed'            => 'A(z) :attribute megerősítés nem egyezik.',
-    'current_password'     => 'This does not match your current password.',
+    'current_password'     => 'Ez nem egyezik meg a jelenlegi jelszavával.',
     'date'                 => 'A(z) :attribute nem egy érvényes dátum.',
     'date_format'          => 'A(z) :attribute nem egyezik a(z) :format formátummal.',
     'different'            => 'A(z) :attribute és :other értékének különböznie kell.',
@@ -112,6 +112,7 @@ return [
     'zip_file_mime' => 'A(z) :attribute egy :validTypes típusú fájlra kell, hogy hivatkozzon, a :foundType helyett.',
     'zip_model_expected' => 'Adat objektum helyett ":type" lett találva.',
     'zip_unique' => 'A(z) :attribute egyedi kell hogy legyen a ZIP fájlban az adott objektum típushoz.',
+    'zip_files_total_size' => 'Az importálásban a fájlok teljes mérete nem haladhatja meg a :size MB-ot',
 
     // Custom validation lines
     'custom' => [

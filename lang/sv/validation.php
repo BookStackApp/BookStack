@@ -112,6 +112,7 @@ return [
     'zip_file_mime' => ':attribute måste referera till en fil av typen :validTypes, hittade :foundType.',
     'zip_model_expected' => 'Dataobjekt förväntades men ":type" hittades.',
     'zip_unique' => ':attribute måste referera till en fil inom ZIP-filen.',
+    'zip_files_total_size' => 'Den totala storleken på alla filer i importen får inte vara större än :storlek MB',
 
     // Custom validation lines
     'custom' => [

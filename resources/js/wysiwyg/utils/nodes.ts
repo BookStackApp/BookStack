@@ -20,9 +20,13 @@ import {$isDiagramNode} from "./diagrams";
 import {$isLinkedImageNode} from "./images";
 import {$isDetailsNode} from "@lexical/rich-text/LexicalDetailsNode";
 
-function wrapTextNodes(nodes: LexicalNode[]): LexicalNode[] {
+/**
+ * The root node can only contain ElementNodes and DecoratorNodes
+ * as children, so this wraps everything else up in paragraphs.
+ */
+function wrapNonRootChildren(nodes: LexicalNode[]): LexicalNode[] {
     return nodes.map(node => {
-        if ($isTextNode(node)) {
+        if (!$isElementNode(node) && !$isDecoratorNode(node)) {
             const paragraph = $createParagraphNode();
             paragraph.append(node);
             return paragraph;
@@ -37,7 +41,7 @@ export function $htmlToNodes(editor: LexicalEditor, html: string): LexicalNode[]
 }
 
 export function $htmlToBlockNodes(editor: LexicalEditor, html: string): LexicalNode[] {
-    return wrapTextNodes($htmlToNodes(editor, html));
+    return wrapNonRootChildren($htmlToNodes(editor, html));
 }
 
 export function $getParentOfType(node: LexicalNode, matcher: LexicalNodeMatcher): LexicalNode | null {

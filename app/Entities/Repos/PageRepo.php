@@ -8,6 +8,7 @@ use BookStack\Entities\Models\Chapter;
 use BookStack\Entities\Models\Entity;
 use BookStack\Entities\Models\Page;
 use BookStack\Entities\Models\PageRevision;
+use BookStack\Entities\Models\PageUpdateDraft;
 use BookStack\Entities\Queries\EntityQueries;
 use BookStack\Entities\Tools\BookContents;
 use BookStack\Entities\Tools\PageContent;
@@ -28,6 +29,7 @@ class PageRepo
     public function __construct(
         protected BaseRepo $baseRepo,
         protected RevisionRepo $revisionRepo,
+        protected PageUpdateDraftRepo $pageUpdateDraftRepo,
         protected EntityQueries $entityQueries,
         protected ReferenceStore $referenceStore,
         protected ReferenceUpdater $referenceUpdater,
@@ -91,8 +93,8 @@ class PageRepo
             $draft = $this->baseRepo->update($draft, $input);
             $draft->rebuildPermissions();
 
-            $summary = trim($input['changelog'] ?? '') ?: trans('entities.pages_initial_revision');
-            $this->revisionRepo->storeNewForPage($draft, $summary);
+            $changelog = trim($input['changelog'] ?? '') ?: trans('entities.pages_initial_revision');
+            $this->revisionRepo->storeNewForPage($draft, $changelog);
             $draft->refresh();
 
             Activity::add(ActivityType::PAGE_CREATE, $draft);
@@ -127,19 +129,19 @@ class PageRepo
         $page = $this->baseRepo->update($page, $input);
 
         // Update with new details
-        $page->revision_count++;
+        $page->incrementRevisionCount();
         $page->save();
 
         // Remove all update drafts for this user and page.
-        $this->revisionRepo->deleteDraftsForCurrentUser($page);
+        $this->pageUpdateDraftRepo->deleteForCurrentUser($page);
 
         // Save a revision after updating
-        $summary = trim($input['changelog'] ?? '');
+        $changelog = trim($input['changelog'] ?? '');
         $htmlChanged = isset($input['html']) && $input['html'] !== $oldHtml;
         $nameChanged = isset($input['name']) && $input['name'] !== $oldName;
         $markdownChanged = isset($input['markdown']) && $input['markdown'] !== $oldMarkdown;
-        if ($htmlChanged || $nameChanged || $markdownChanged || $summary) {
-            $this->revisionRepo->storeNewForPage($page, $summary);
+        if ($htmlChanged || $nameChanged || $markdownChanged || $changelog) {
+            $this->revisionRepo->storeNewForPage($page, $changelog);
         }
 
         Activity::add(ActivityType::PAGE_UPDATE, $page);
@@ -183,7 +185,7 @@ class PageRepo
     /**
      * Save a page update draft.
      */
-    public function updatePageDraft(Page $page, array $input): Page|PageRevision
+    public function updatePageDraft(Page $page, array $input): Page|PageUpdateDraft
     {
         // If the page itself is a draft, simply update that
         if ($page->draft) {
@@ -195,8 +197,12 @@ class PageRepo
         }
 
         // Otherwise, save the data to a revision
-        $draft = $this->revisionRepo->getNewDraftForCurrentUser($page);
+        $draft = $this->pageUpdateDraftRepo->getNewForCurrentUser($page);
         $draft->fill($input);
+
+        if (isset($input['changelog'])) {
+            $draft->changelog = $input['changelog'];
+        }
 
         if (!empty($input['markdown'])) {
             $draft->markdown = $input['markdown'];
@@ -229,7 +235,7 @@ class PageRepo
     public function restoreRevision(Page $page, int $revisionId): Page
     {
         $oldUrl = $page->getUrl();
-        $page->revision_count++;
+        $page->incrementRevisionCount();
 
         /** @var PageRevision $revision */
         $revision = $page->revisions()->where('id', '=', $revisionId)->first();
@@ -249,8 +255,8 @@ class PageRepo
         $page->indexForSearch();
         $this->referenceStore->updateForEntity($page);
 
-        $summary = trans('entities.pages_revision_restored_from', ['id' => strval($revisionId), 'summary' => $revision->summary]);
-        $this->revisionRepo->storeNewForPage($page, $summary);
+        $changelog = trans('entities.pages_revision_restored_from', ['id' => strval($revision->revision_number), 'summary' => $revision->changelog]);
+        $this->revisionRepo->storeNewForPage($page, $changelog);
 
         if ($oldUrl !== $page->getUrl()) {
             $this->referenceUpdater->updateEntityReferences($page, $oldUrl);

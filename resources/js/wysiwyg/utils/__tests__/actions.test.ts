@@ -56,6 +56,33 @@ describe('Actions', () => {
             ]);
         });
 
+        it('wraps top level inline content in paragraphs', async () => {
+            setEditorContentFromHtml(editor, '<p>First</p>Some<br>Text<img src="https://example.com">');
+            editor.commitUpdates();
+
+            expectNodeShapeToMatch(editor, [
+                {
+                    type: 'paragraph',
+                    children: [{ text: 'First' }],
+                },
+                {
+                    type: 'paragraph',
+                    children: [{ text: 'Some' }],
+                },
+                {
+                    type: 'paragraph',
+                    children: [{ type: 'linebreak'}]
+                },
+                {
+                    type: 'paragraph',
+                    children: [{ text: 'Text' }],
+                },
+                {
+                    type: 'image',
+                },
+            ])
+        });
+
         it('ensures at least a paragraph when HTML is empty', async () => {
             setEditorContentFromHtml(editor, '');
             await Promise.resolve().then();

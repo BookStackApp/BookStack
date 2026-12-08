@@ -11,23 +11,23 @@ import {SerializedElementNode} from "lexical/nodes/LexicalElementNode";
 
 export interface ImageNodeOptions {
     alt?: string;
-    width?: number;
-    height?: number;
+    width?: string;
+    height?: string;
 }
 
 export type SerializedImageNode = Spread<{
     src: string;
     alt: string;
-    width: number;
-    height: number;
+    width: string;
+    height: string;
     alignment: CommonBlockAlignment;
 }, SerializedElementNode>
 
 export class ImageNode extends ElementNode {
     __src: string = '';
     __alt: string = '';
-    __width: number = 0;
-    __height: number = 0;
+    __width: string = '';
+    __height: string = '';
     __alignment: CommonBlockAlignment = '';
 
     static getType(): string {
@@ -78,22 +78,22 @@ export class ImageNode extends ElementNode {
         return self.__alt;
     }
 
-    setHeight(height: number): void {
+    setHeight(height: string): void {
         const self = this.getWritable();
         self.__height = height;
     }
 
-    getHeight(): number {
+    getHeight(): string {
         const self = this.getLatest();
         return self.__height;
     }
 
-    setWidth(width: number): void {
+    setWidth(width: string): void {
         const self = this.getWritable();
         self.__width = width;
     }
 
-    getWidth(): number {
+    getWidth(): string {
         const self = this.getLatest();
         return self.__width;
     }
@@ -117,10 +117,10 @@ export class ImageNode extends ElementNode {
         element.setAttribute('src', this.__src);
 
         if (this.__width) {
-            element.setAttribute('width', String(this.__width));
+            element.setAttribute('width', this.__width);
         }
         if (this.__height) {
-            element.setAttribute('height', String(this.__height));
+            element.setAttribute('height', this.__height);
         }
         if (this.__alt) {
             element.setAttribute('alt', this.__alt);
@@ -146,7 +146,7 @@ export class ImageNode extends ElementNode {
 
         if (prevNode.__width !== this.__width) {
             if (this.__width) {
-                dom.setAttribute('width', String(this.__width));
+                dom.setAttribute('width', this.__width);
             } else {
                 dom.removeAttribute('width');
             }
@@ -154,7 +154,7 @@ export class ImageNode extends ElementNode {
 
         if (prevNode.__height !== this.__height) {
             if (this.__height) {
-                dom.setAttribute('height', String(this.__height));
+                dom.setAttribute('height', this.__height);
             } else {
                 dom.removeAttribute('height');
             }
@@ -189,8 +189,8 @@ export class ImageNode extends ElementNode {
                         const src = element.getAttribute('src') || '';
                         const options: ImageNodeOptions = {
                             alt: element.getAttribute('alt') || '',
-                            height: Number.parseInt(element.getAttribute('height') || '0'),
-                            width: Number.parseInt(element.getAttribute('width') || '0'),
+                            height: element.getAttribute('height') || '',
+                            width: element.getAttribute('width') || '',
                         }
 
                         const node = new ImageNode(src, options);

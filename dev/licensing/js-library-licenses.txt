@@ -5,13 +5,6 @@ Copyright: Copyright (C) 2012-2017 by Ingvar Stepanyan
 Source: https://github.com/acornjs/acorn-jsx
 Link: https://github.com/acornjs/acorn-jsx
 -----------
-acorn-walk
-License: MIT
-License File: node_modules/acorn-walk/LICENSE
-Copyright: Copyright (C) 2012-2020 by various contributors (see AUTHORS)
-Source: https://github.com/acornjs/acorn.git
-Link: https://github.com/acornjs/acorn
------------
 acorn
 License: MIT
 License File: node_modules/acorn/LICENSE
@@ -60,13 +53,6 @@ License File: node_modules/anymatch/LICENSE
 Copyright: Copyright (c) 2019 Elan Shanker, Paul Miller (https://paulmillr.com)
 Source: https://github.com/micromatch/anymatch
 Link: https://github.com/micromatch/anymatch
------------
-arg
-License: MIT
-License File: node_modules/arg/LICENSE.md
-Copyright: Copyright (c) 2017-2019 Zeit, Inc.
-Source: zeit/arg
-Link: zeit/arg
 -----------
 argparse
 License: MIT
@@ -151,26 +137,11 @@ License File: node_modules/baseline-browser-mapping/LICENSE.txt
 Source: git+https://github.com/web-platform-dx/baseline-browser-mapping.git
 Link: git+https://github.com/web-platform-dx/baseline-browser-mapping.git
 -----------
-binary-extensions
-License: MIT
-License File: node_modules/binary-extensions/license
-Copyright: Copyright (c) Sindre Sorhus <************@*****.***> (https://sindresorhus.com)
-Copyright (c) Paul Miller (https://paulmillr.com)
-Source: sindresorhus/binary-extensions
-Link: sindresorhus/binary-extensions
------------
 brace-expansion
 License: MIT
 License File: node_modules/brace-expansion/LICENSE
 Source: git+https://github.com/juliangruber/brace-expansion.git
 Link: git+https://github.com/juliangruber/brace-expansion.git
------------
-braces
-License: MIT
-License File: node_modules/braces/LICENSE
-Copyright: Copyright (c) 2014-present, Jon Schlinkert.
-Source: micromatch/braces
-Link: https://github.com/micromatch/braces
 -----------
 browserslist
 License: MIT
@@ -179,15 +150,10 @@ Copyright: Copyright 2014 Andrey Sitnik <******@******.**> and other contributor
 Source: browserslist/browserslist
 Link: browserslist/browserslist
 -----------
-bs-logger
-License: MIT
-License File: node_modules/bs-logger/LICENSE
-Copyright: Copyright (c) 2018 Huafu Gandon
-Source: git+https://github.com/huafu/bs-logger.git
-Link: git+https://github.com/huafu/bs-logger.git
------------
 bser
-License: Apache-2.0
+License: MIT
+License File: node_modules/bser/LICENSE
+Copyright: Copyright (c) Meta Platforms, Inc. and its affiliates.
 Source: https://github.com/facebook/watchman
 Link: https://facebook.github.io/watchman/docs/bser.html
 -----------
@@ -251,17 +217,10 @@ License File: node_modules/char-regex/LICENSE
 Source: https://github.com/Richienb/char-regex.git
 Link: https://github.com/Richienb/char-regex.git
 -----------
-chokidar-cli
-License: MIT
-License File: node_modules/chokidar-cli/LICENSE
-Copyright: Copyright (c) 2015 Kimmo Brunfeldt
-Source: https://github.com/open-npm-tools/chokidar-cli.git
-Link: https://github.com/open-npm-tools/chokidar-cli
------------
 chokidar
 License: MIT
 License File: node_modules/chokidar/LICENSE
-Copyright: Copyright (c) 2012-2019 Paul Miller (https://paulmillr.com), Elan Shanker
+Copyright: Copyright (c) 2012 Paul Miller (https://paulmillr.com), Elan Shanker
 Source: git+https://github.com/paulmillr/chokidar.git
 Link: https://github.com/paulmillr/chokidar
 -----------
@@ -283,8 +242,8 @@ cliui
 License: ISC
 License File: node_modules/cliui/LICENSE.txt
 Copyright: Copyright (c) 2015, Contributors
-Source: http://github.com/yargs/cliui.git
-Link: http://github.com/yargs/cliui.git
+Source: yargs/cliui
+Link: yargs/cliui
 -----------
 co
 License: MIT
@@ -333,13 +292,6 @@ Copyright: Copyright 2013 Thorsten Lorenz.
 All rights reserved.
 Source: git://github.com/thlorenz/convert-source-map.git
 Link: https://github.com/thlorenz/convert-source-map
------------
-create-require
-License: MIT
-License File: node_modules/create-require/LICENSE
-Copyright: Copyright (c) 2020
-Source: nuxt-contrib/create-require
-Link: nuxt-contrib/create-require
 -----------
 crelt
 License: MIT
@@ -397,13 +349,6 @@ Copyright (c) 2018-2021 Josh Junon
 Source: git://github.com/debug-js/debug.git
 Link: git://github.com/debug-js/debug.git
 -----------
-decamelize
-License: MIT
-License File: node_modules/decamelize/license
-Copyright: Copyright (c) Sindre Sorhus <************@*****.***> (sindresorhus.com)
-Source: sindresorhus/decamelize
-Link: sindresorhus/decamelize
------------
 decimal.js
 License: MIT
 Source: https://github.com/MikeMcl/decimal.js.git
@@ -458,13 +403,6 @@ Copyright: Copyright (c) Sindre Sorhus <************@*****.***> (sindresorhus.co
 Source: sindresorhus/detect-newline
 Link: sindresorhus/detect-newline
 -----------
-diff
-License: BSD-3-Clause
-License File: node_modules/diff/LICENSE
-Copyright: Copyright (c) 2009-2015, Kevin Decker <********@*****.***>
-Source: git://github.com/kpdecker/jsdiff.git
-Link: git://github.com/kpdecker/jsdiff.git
------------
 dunder-proto
 License: MIT
 License File: node_modules/dunder-proto/LICENSE
@@ -502,8 +440,8 @@ License: BSD-2-Clause
 License File: node_modules/entities/LICENSE
 Copyright: Copyright (c) Felix Böhm
 All rights reserved.
-Source: git://github.com/fb55/entities.git
-Link: git://github.com/fb55/entities.git
+Source: https://github.com/fb55/entities.git
+Link: https://github.com/fb55/entities.git
 -----------
 error-ex
 License: MIT
@@ -689,22 +627,24 @@ Source: https://github.com/hiddentao/fast-levenshtein.git
 Link: https://github.com/hiddentao/fast-levenshtein.git
 -----------
 fb-watchman
-License: Apache-2.0
+License: MIT
+License File: node_modules/fb-watchman/LICENSE
+Copyright: Copyright (c) Meta Platforms, Inc. and its affiliates.
 Source: git@github.com:facebook/watchman.git
 Link: https://facebook.github.io/watchman/
+-----------
+fdir
+License: MIT
+License File: node_modules/fdir/LICENSE
+Copyright: Copyright 2023 Abdullah Atta
+Source: git+https://github.com/thecodrr/fdir.git
+Link: https://github.com/thecodrr/fdir#readme
 -----------
 file-entry-cache
 License: MIT
 License File: node_modules/file-entry-cache/LICENSE
 Source: git+https://github.com/jaredwray/cacheable.git
 Link: git+https://github.com/jaredwray/cacheable.git
------------
-fill-range
-License: MIT
-License File: node_modules/fill-range/LICENSE
-Copyright: Copyright (c) 2014-present, Jon Schlinkert.
-Source: jonschlinkert/fill-range
-Link: https://github.com/jonschlinkert/fill-range
 -----------
 find-up
 License: MIT
@@ -820,7 +760,7 @@ Link: https://github.com/inspect-js/get-symbol-description#readme
 glob-parent
 License: ISC
 License File: node_modules/glob-parent/LICENSE
-Copyright: Copyright (c) 2015, 2019 Elan Shanker
+Copyright: Copyright (c) 2015, 2019 Elan Shanker, 2021 Blaine Bublitz <******.*******@*****.***>, Eric Schoffstall <**@******.**> and other contributors
 Source: gulpjs/glob-parent
 Link: gulpjs/glob-parent
 -----------
@@ -852,18 +792,10 @@ Source: git+https://github.com/ljharb/gopd.git
 Link: https://github.com/ljharb/gopd#readme
 -----------
 graceful-fs
-License: ISC
-License File: node_modules/graceful-fs/LICENSE
-Copyright: Copyright (c) 2011-2022 Isaac Z. Schlueter, Ben Noordhuis, and Contributors
+License: BlueOak-1.0.0
+License File: node_modules/graceful-fs/LICENSE.md
 Source: https://github.com/isaacs/node-graceful-fs
 Link: https://github.com/isaacs/node-graceful-fs
------------
-handlebars
-License: MIT
-License File: node_modules/handlebars/LICENSE
-Copyright: Copyright (C) 2011-2019 by Yehuda Katz
-Source: https://github.com/handlebars-lang/handlebars.js.git
-Link: https://handlebarsjs.com/
 -----------
 has-bigints
 License: MIT
@@ -1039,13 +971,6 @@ Copyright: Copyright (c) 2018 Jordan Harband
 Source: git+https://github.com/inspect-js/is-bigint.git
 Link: https://github.com/inspect-js/is-bigint#readme
 -----------
-is-binary-path
-License: MIT
-License File: node_modules/is-binary-path/license
-Copyright: Copyright (c) 2019 Sindre Sorhus <************@*****.***> (https://sindresorhus.com), Paul Miller (https://paulmillr.com)
-Source: sindresorhus/is-binary-path
-Link: sindresorhus/is-binary-path
------------
 is-boolean-object
 License: MIT
 License File: node_modules/is-boolean-object/LICENSE
@@ -1150,13 +1075,6 @@ License File: node_modules/is-number-object/LICENSE
 Copyright: Copyright (c) 2015 Jordan Harband
 Source: git://github.com/inspect-js/is-number-object.git
 Link: https://github.com/inspect-js/is-number-object#readme
------------
-is-number
-License: MIT
-License File: node_modules/is-number/LICENSE
-Copyright: Copyright (c) 2014-present, Jon Schlinkert.
-Source: jonschlinkert/is-number
-Link: https://github.com/jonschlinkert/is-number
 -----------
 is-potential-custom-element-name
 License: MIT
@@ -1526,6 +1444,12 @@ Copyright: Copyright (c) 2012-2018 Aseem Kishore, and [others].
 Source: git+https://github.com/json5/json5.git
 Link: http://json5.org/
 -----------
+jsonc-parser
+License: MIT
+License File: node_modules/jsonc-parser/LICENSE.md
+Source: https://github.com/microsoft/node-jsonc-parser
+Link: https://github.com/microsoft/node-jsonc-parser
+-----------
 keyv
 License: MIT
 License File: node_modules/keyv/LICENSE
@@ -1559,8 +1483,8 @@ linkify-it
 License: MIT
 License File: node_modules/linkify-it/LICENSE
 Copyright: Copyright (c) 2015 Vitaly Puzrin.
-Source: markdown-it/linkify-it
-Link: markdown-it/linkify-it
+Source: git+https://github.com/markdown-it/linkify-it.git
+Link: git+https://github.com/markdown-it/linkify-it.git
 -----------
 load-json-file
 License: MIT
@@ -1576,24 +1500,6 @@ Copyright: Copyright (c) Sindre Sorhus <************@*****.***> (https://sindres
 Source: sindresorhus/locate-path
 Link: sindresorhus/locate-path
 -----------
-lodash.debounce
-License: MIT
-License File: node_modules/lodash.debounce/LICENSE
-Source: lodash/lodash
-Link: https://lodash.com/
------------
-lodash.memoize
-License: MIT
-License File: node_modules/lodash.memoize/LICENSE
-Source: lodash/lodash
-Link: https://lodash.com/
------------
-lodash.throttle
-License: MIT
-License File: node_modules/lodash.throttle/LICENSE
-Source: lodash/lodash
-Link: https://lodash.com/
------------
 lru-cache
 License: ISC
 License File: node_modules/lru-cache/LICENSE
@@ -1607,13 +1513,6 @@ License File: node_modules/make-dir/license
 Copyright: Copyright (c) Sindre Sorhus <************@*****.***> (https://sindresorhus.com)
 Source: sindresorhus/make-dir
 Link: sindresorhus/make-dir
------------
-make-error
-License: ISC
-License File: node_modules/make-error/LICENSE
-Copyright: Copyright 2014 Julien Fontanet
-Source: git://github.com/JsCommunity/make-error.git
-Link: https://github.com/JsCommunity/make-error
 -----------
 markdown-it-task-lists
 License: ISC
@@ -1666,14 +1565,8 @@ Link: sindresorhus/mimic-fn
 minimatch
 License: BlueOak-1.0.0
 License File: node_modules/minimatch/LICENSE.md
-Source: git@github.com:isaacs/minimatch
-Link: git@github.com:isaacs/minimatch
------------
-minimist
-License: MIT
-License File: node_modules/minimist/LICENSE
-Source: git://github.com/minimistjs/minimist.git
-Link: https://github.com/minimistjs/minimist
+Source: git+ssh://git@github.com/isaacs/minimatch.git
+Link: git+ssh://git@github.com/isaacs/minimatch.git
 -----------
 minipass
 License: BlueOak-1.0.0
@@ -1699,14 +1592,6 @@ natural-compare
 License: MIT
 Source: git://github.com/litejs/natural-compare-lite.git
 Link: git://github.com/litejs/natural-compare-lite.git
------------
-neo-async
-License: MIT
-License File: node_modules/neo-async/LICENSE
-Copyright: Copyright (c) 2014-2018 Suguru Motegi
-Based on Async.js, Copyright Caolan McMahon
-Source: git@github.com:suguru03/neo-async.git
-Link: https://github.com/suguru03/neo-async
 -----------
 nice-try
 License: MIT
@@ -1769,14 +1654,14 @@ nwsapi
 License: MIT
 License File: node_modules/nwsapi/LICENSE
 Copyright: Copyright (c) 2007-2026 Diego Perini (http://www.iport.it/)
-Source: https://github.com/dperini/nwsapi.git
+Source: git+https://github.com/dperini/nwsapi.git
 Link: https://javascript.nwbox.com/nwsapi/
 -----------
 object-inspect
 License: MIT
 License File: node_modules/object-inspect/LICENSE
 Copyright: Copyright (c) 2013 James Halliday
-Source: git://github.com/inspect-js/object-inspect.git
+Source: ssh://github.com/inspect-js/object-inspect.git
 Link: https://github.com/inspect-js/object-inspect
 -----------
 object-keys
@@ -1988,7 +1873,7 @@ readdirp
 License: MIT
 License File: node_modules/readdirp/LICENSE
 Copyright: Copyright (c) 2012-2019 Thorsten Lorenz, Paul Miller (https://paulmillr.com)
-Source: git://github.com/paulmillr/readdirp.git
+Source: https://github.com/paulmillr/readdirp.git
 Link: https://github.com/paulmillr/readdirp
 -----------
 reflect.getprototypeof
@@ -2011,13 +1896,6 @@ License File: node_modules/require-directory/LICENSE
 Copyright: Copyright (c) 2011 Troy Goode <*********@*****.***>
 Source: git://github.com/troygoode/node-require-directory.git
 Link: https://github.com/troygoode/node-require-directory/
------------
-require-main-filename
-License: ISC
-License File: node_modules/require-main-filename/LICENSE.txt
-Copyright: Copyright (c) 2016, Contributors
-Source: git+ssh://git@github.com/yargs/require-main-filename.git
-Link: https://github.com/yargs/require-main-filename#readme
 -----------
 resolve-cwd
 License: MIT
@@ -2091,15 +1969,8 @@ semver
 License: ISC
 License File: node_modules/semver/LICENSE
 Copyright: Copyright (c) Isaac Z. Schlueter and Contributors
-Source: https://github.com/npm/node-semver.git
-Link: https://github.com/npm/node-semver.git
------------
-set-blocking
-License: ISC
-License File: node_modules/set-blocking/LICENSE.txt
-Copyright: Copyright (c) 2016, Contributors
-Source: git+https://github.com/yargs/set-blocking.git
-Link: https://github.com/yargs/set-blocking#readme
+Source: git+https://github.com/npm/node-semver.git
+Link: git+https://github.com/npm/node-semver.git
 -----------
 set-function-length
 License: MIT
@@ -2205,14 +2076,6 @@ Copyright: Copyright (c) 2009-2011, Mozilla Foundation and contributors
 All rights reserved.
 Source: 7rulnik/source-map-js
 Link: https://github.com/7rulnik/source-map-js
------------
-source-map
-License: BSD-3-Clause
-License File: node_modules/source-map/LICENSE
-Copyright: Copyright (c) 2009-2011, Mozilla Foundation and contributors
-All rights reserved.
-Source: http://github.com/mozilla/source-map.git
-Link: https://github.com/mozilla/source-map
 -----------
 spdx-correct
 License: Apache-2.0
@@ -2347,8 +2210,8 @@ style-mod
 License: MIT
 License File: node_modules/style-mod/LICENSE
 Copyright: Copyright (C) 2018 by Marijn Haverbeke <******@*********.******> and others
-Source: git+https://github.com/marijnh/style-mod.git
-Link: git+https://github.com/marijnh/style-mod.git
+Source: git+https://code.haverbeke.berlin/marijn/style-mod.git
+Link: https://code.haverbeke.berlin/marijn/style-mod
 -----------
 supports-color
 License: MIT
@@ -2399,13 +2262,6 @@ Copyright: Copyright (c) 2017 Thomas Parisot, 2018 Rémi Berson
 Source: git+ssh://git@github.com/remusao/tldts.git
 Link: https://github.com/remusao/tldts#readme
 -----------
-to-regex-range
-License: MIT
-License File: node_modules/to-regex-range/LICENSE
-Copyright: Copyright (c) 2015-present, Jon Schlinkert.
-Source: micromatch/to-regex-range
-Link: https://github.com/micromatch/to-regex-range
------------
 tough-cookie
 License: BSD-3-Clause
 License File: node_modules/tough-cookie/LICENSE
@@ -2419,20 +2275,6 @@ License File: node_modules/tr46/LICENSE.md
 Copyright: Copyright (c) Sebastian Mayr
 Source: https://github.com/jsdom/tr46
 Link: https://github.com/jsdom/tr46
------------
-ts-jest
-License: MIT
-License File: node_modules/ts-jest/LICENSE.md
-Copyright: Copyright (c) 2016-2025
-Source: git+https://github.com/kulshekhar/ts-jest.git
-Link: https://kulshekhar.github.io/ts-jest
------------
-ts-node
-License: MIT
-License File: node_modules/ts-node/LICENSE
-Copyright: Copyright (c) 2014 Blake Embrey (*****@***********.***)
-Source: git://github.com/TypeStrong/ts-node.git
-Link: https://typestrong.org/ts-node
 -----------
 type-check
 License: MIT
@@ -2485,7 +2327,7 @@ Link: https://github.com/inspect-js/typed-array-length#readme
 -----------
 typescript
 License: Apache-2.0
-License File: node_modules/typescript/LICENSE.txt
+License File: node_modules/typescript/LICENSE
 Source: https://github.com/microsoft/TypeScript.git
 Link: https://www.typescriptlang.org/
 -----------
@@ -2494,13 +2336,6 @@ License: MIT
 License File: node_modules/uc.micro/LICENSE.txt
 Source: markdown-it/uc.micro
 Link: markdown-it/uc.micro
------------
-uglify-js
-License: BSD-2-Clause
-License File: node_modules/uglify-js/LICENSE
-Copyright: Copyright 2012-2024 (c) Mihai Bazon <*****.*****@*****.***>
-Source: mishoo/UglifyJS
-Link: mishoo/UglifyJS
 -----------
 unbox-primitive
 License: MIT
@@ -2518,6 +2353,10 @@ Link: https://undici.nodejs.org
 -----------
 unrs-resolver
 License: MIT
+License File: node_modules/unrs-resolver/LICENSE
+Copyright: Copyright (c) 2025-present UnRS & Contributors
+Copyright (c) 2024 VoidZero Inc. & Contributors
+Copyright (c) 2023 Boshen
 Source: git+https://github.com/unrs/unrs-resolver.git
 Link: https://github.com/unrs/unrs-resolver
 -----------
@@ -2534,13 +2373,6 @@ License File: node_modules/uri-js/LICENSE
 Copyright: Copyright 2011 Gary Court. All rights reserved.
 Source: http://github.com/garycourt/uri-js
 Link: https://github.com/garycourt/uri-js
------------
-v8-compile-cache-lib
-License: MIT
-License File: node_modules/v8-compile-cache-lib/LICENSE
-Copyright: Copyright (c) 2019 Andres Suarez
-Source: https://github.com/cspotcode/v8-compile-cache-lib.git
-Link: https://github.com/cspotcode/v8-compile-cache-lib.git
 -----------
 v8-to-istanbul
 License: ISC
@@ -2616,13 +2448,6 @@ Copyright: Copyright (c) 2019 Inspect JS
 Source: git+https://github.com/inspect-js/which-collection.git
 Link: https://github.com/inspect-js/which-collection#readme
 -----------
-which-module
-License: ISC
-License File: node_modules/which-module/LICENSE
-Copyright: Copyright (c) 2016, Contributors
-Source: git+https://github.com/nexdrew/which-module.git
-Link: https://github.com/nexdrew/which-module#readme
------------
 which-typed-array
 License: MIT
 License File: node_modules/which-typed-array/LICENSE
@@ -2644,12 +2469,6 @@ Copyright: Copyright (c) 2014-2016, Jon Schlinkert
 Source: jonschlinkert/word-wrap
 Link: https://github.com/jonschlinkert/word-wrap
 -----------
-wordwrap
-License: MIT
-License File: node_modules/wordwrap/LICENSE
-Source: git://github.com/substack/node-wordwrap.git
-Link: git://github.com/substack/node-wordwrap.git
------------
 wrap-ansi
 License: MIT
 License File: node_modules/wrap-ansi-cjs/license
@@ -2660,7 +2479,7 @@ Link: chalk/wrap-ansi
 wrap-ansi
 License: MIT
 License File: node_modules/wrap-ansi/license
-Copyright: Copyright (c) Sindre Sorhus <************@*****.***> (sindresorhus.com)
+Copyright: Copyright (c) Sindre Sorhus <************@*****.***> (https://sindresorhus.com)
 Source: chalk/wrap-ansi
 Link: chalk/wrap-ansi
 -----------
@@ -2696,7 +2515,7 @@ y18n
 License: ISC
 License File: node_modules/y18n/LICENSE
 Copyright: Copyright (c) 2015, Contributors
-Source: git@github.com:yargs/y18n.git
+Source: yargs/y18n
 Link: https://github.com/yargs/y18n
 -----------
 yallist
@@ -2716,17 +2535,9 @@ Link: https://github.com/yargs/yargs-parser.git
 yargs
 License: MIT
 License File: node_modules/yargs/LICENSE
-Copyright: Copyright 2010 James Halliday (****@********.***)
-Modified work Copyright 2014 Contributors (***@*****.***)
+Copyright: Copyright 2010 James Halliday (****@********.***); Modified work Copyright 2014 Contributors (***@*****.***)
 Source: https://github.com/yargs/yargs.git
 Link: https://yargs.js.org/
------------
-yn
-License: MIT
-License File: node_modules/yn/license
-Copyright: Copyright (c) Sindre Sorhus <************@*****.***> (sindresorhus.com)
-Source: sindresorhus/yn
-Link: sindresorhus/yn
 -----------
 yocto-queue
 License: MIT
@@ -3115,6 +2926,13 @@ Copyright: Copyright (C) 2018-2021 by Marijn Haverbeke <******@*********.******>
 Source: git+https://code.haverbeke.berlin/codemirror/state.git
 Link: git+https://code.haverbeke.berlin/codemirror/state.git
 -----------
+@codemirror/streamparser
+License: MIT
+License File: node_modules/@codemirror/streamparser/LICENSE
+Copyright: Copyright (C) 2018-2021 by Marijn Haverbeke <******@*********.******> and others
+Source: git+https://code.haverbeke.berlin/codemirror/streamparser.git
+Link: git+https://code.haverbeke.berlin/codemirror/streamparser.git
+-----------
 @codemirror/theme-one-dark
 License: MIT
 License File: node_modules/@codemirror/theme-one-dark/LICENSE
@@ -3128,13 +2946,6 @@ License File: node_modules/@codemirror/view/LICENSE
 Copyright: Copyright (C) 2018-2021 by Marijn Haverbeke <******@*********.******> and others
 Source: git+https://code.haverbeke.berlin/codemirror/view.git
 Link: git+https://code.haverbeke.berlin/codemirror/view.git
------------
-@cspotcode/source-map-support
-License: MIT
-License File: node_modules/@cspotcode/source-map-support/LICENSE.md
-Copyright: Copyright (c) 2014 Evan Wallace
-Source: https://github.com/cspotcode/node-source-map-support
-Link: https://github.com/cspotcode/node-source-map-support
 -----------
 @csstools/color-helpers
 License: MIT-0
@@ -3261,6 +3072,10 @@ Copyright: Copyright (c) 2015, Contributors
 Source: yargs/cliui
 Link: yargs/cliui
 -----------
+@isaacs/nonrecursive-glob-match
+License: BlueOak-1.0.0
+License File: node_modules/@isaacs/nonrecursive-glob-match/LICENSE.md
+-----------
 @istanbuljs/load-nyc-config
 License: ISC
 License File: node_modules/@istanbuljs/load-nyc-config/LICENSE
@@ -3288,6 +3103,13 @@ License File: node_modules/@jest/core/LICENSE
 Copyright: Copyright (c) Meta Platforms, Inc. and affiliates.
 Source: https://github.com/jestjs/jest.git
 Link: https://jestjs.io/
+-----------
+@jest/create-cache-key-function
+License: MIT
+License File: node_modules/@jest/create-cache-key-function/LICENSE
+Copyright: Copyright (c) Meta Platforms, Inc. and affiliates.
+Source: https://github.com/jestjs/jest.git
+Link: https://github.com/jestjs/jest.git
 -----------
 @jest/diff-sequences
 License: MIT
@@ -3476,8 +3298,8 @@ Link: https://github.com/jaredwray/keyv
 License: MIT
 License File: node_modules/@lezer/common/LICENSE
 Copyright: Copyright (C) 2018 by Marijn Haverbeke <******@*********.******> and others
-Source: https://github.com/lezer-parser/common.git
-Link: https://github.com/lezer-parser/common.git
+Source: git+https://code.haverbeke.berlin/lezer/common.git
+Link: git+https://code.haverbeke.berlin/lezer/common.git
 -----------
 @lezer/css
 License: MIT
@@ -3490,15 +3312,15 @@ Link: git+https://code.haverbeke.berlin/lezer/css.git
 License: MIT
 License File: node_modules/@lezer/generator/LICENSE
 Copyright: Copyright (C) 2018 by Marijn Haverbeke <******@*********.******> and others
-Source: https://github.com/lezer-parser/generator.git
-Link: https://github.com/lezer-parser/generator.git
+Source: git+https://code.haverbeke.berlin/lezer/generator.git
+Link: git+https://code.haverbeke.berlin/lezer/generator.git
 -----------
 @lezer/highlight
 License: MIT
 License File: node_modules/@lezer/highlight/LICENSE
 Copyright: Copyright (C) 2018 by Marijn Haverbeke <******@*********.******> and others
-Source: https://github.com/lezer-parser/highlight.git
-Link: https://github.com/lezer-parser/highlight.git
+Source: git+https://code.haverbeke.berlin/lezer/highlight.git
+Link: git+https://code.haverbeke.berlin/lezer/highlight.git
 -----------
 @lezer/html
 License: MIT
@@ -3511,8 +3333,8 @@ Link: https://github.com/lezer-parser/html.git
 License: MIT
 License File: node_modules/@lezer/javascript/LICENSE
 Copyright: Copyright (C) 2018 by Marijn Haverbeke <******@*********.******> and others
-Source: https://github.com/lezer-parser/javascript.git
-Link: https://github.com/lezer-parser/javascript.git
+Source: git+https://code.haverbeke.berlin/lezer/javascript.git
+Link: git+https://code.haverbeke.berlin/lezer/javascript.git
 -----------
 @lezer/json
 License: MIT
@@ -3611,35 +3433,40 @@ Copyright: Copyright (C) 2023 by Dan Brown, Marijn Haverbeke and others
 @ssddanbrown/codemirror-lang-twig
 License: MIT
 License File: node_modules/@ssddanbrown/codemirror-lang-twig/LICENSE
-Copyright: Copyright (C) 2023 by Dan Brown, Marijn Haverbeke and others
+Copyright: Copyright (C) 2026 by Dan Brown, Marijn Haverbeke and others
 -----------
-@tsconfig/node10
-License: MIT
-License File: node_modules/@tsconfig/node10/LICENSE
-Copyright: Copyright (c) Microsoft Corporation.
-Source: https://github.com/tsconfig/bases.git
-Link: https://github.com/tsconfig/bases.git
+@swc/core-linux-x64-gnu
+License: Apache-2.0 AND MIT
+License File: node_modules/@swc/core-linux-x64-gnu/LICENSE
+Copyright: Copyright 2024 SWC contributors.
+Source: git+https://github.com/swc-project/swc.git
+Link: https://swc.rs
 -----------
-@tsconfig/node12
-License: MIT
-License File: node_modules/@tsconfig/node12/LICENSE
-Copyright: Copyright (c) Microsoft Corporation.
-Source: https://github.com/tsconfig/bases.git
-Link: https://github.com/tsconfig/bases.git
+@swc/core
+License: Apache-2.0
+License File: node_modules/@swc/core/LICENSE
+Copyright: Copyright 2024 SWC contributors.
+Source: git+https://github.com/swc-project/swc.git
+Link: https://swc.rs
 -----------
-@tsconfig/node14
-License: MIT
-License File: node_modules/@tsconfig/node14/LICENSE
-Copyright: Copyright (c) Microsoft Corporation.
-Source: https://github.com/tsconfig/bases.git
-Link: https://github.com/tsconfig/bases.git
+@swc/counter
+License: Apache-2.0
+Source: git+https://github.com/swc-project/pkgs.git
+Link: https://swc.rs
 -----------
-@tsconfig/node16
+@swc/jest
 License: MIT
-License File: node_modules/@tsconfig/node16/LICENSE
-Copyright: Copyright (c) Microsoft Corporation.
-Source: https://github.com/tsconfig/bases.git
-Link: https://github.com/tsconfig/bases.git
+License File: node_modules/@swc/jest/LICENSE
+Copyright: Copyright (c) 2021 The swc Project Developers
+Source: https://github.com/swc-project/pkgs.git
+Link: https://github.com/swc-project/pkgs/tree/main/packages/jest
+-----------
+@swc/types
+License: Apache-2.0
+License File: node_modules/@swc/types/LICENSE
+Copyright: Copyright 2024 SWC contributors.
+Source: git+https://github.com/swc-project/swc.git
+Link: https://swc.rs
 -----------
 @types/babel__core
 License: MIT
@@ -3725,27 +3552,6 @@ Copyright: Copyright (c) Microsoft Corporation.
 Source: https://github.com/DefinitelyTyped/DefinitelyTyped.git
 Link: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/json-schema
 -----------
-@types/linkify-it
-License: MIT
-License File: node_modules/@types/linkify-it/LICENSE
-Copyright: Copyright (c) Microsoft Corporation.
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped.git
-Link: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/linkify-it
------------
-@types/markdown-it
-License: MIT
-License File: node_modules/@types/markdown-it/LICENSE
-Copyright: Copyright (c) Microsoft Corporation.
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped.git
-Link: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/markdown-it
------------
-@types/mdurl
-License: MIT
-License File: node_modules/@types/mdurl/LICENSE
-Copyright: Copyright (c) Microsoft Corporation.
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped.git
-Link: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/mdurl
------------
 @types/node
 License: MIT
 License File: node_modules/@types/node/LICENSE
@@ -3787,6 +3593,12 @@ License File: node_modules/@types/yargs/LICENSE
 Copyright: Copyright (c) Microsoft Corporation.
 Source: https://github.com/DefinitelyTyped/DefinitelyTyped.git
 Link: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/yargs
+-----------
+@typescript/typescript-linux-x64
+License: Apache-2.0
+License File: node_modules/@typescript/typescript-linux-x64/LICENSE
+Source: https://github.com/microsoft/TypeScript.git
+Link: https://www.typescriptlang.org/
 -----------
 @ungap/structured-clone
 License: ISC

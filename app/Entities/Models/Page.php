@@ -71,13 +71,14 @@ class Page extends BookChild
     /**
      * Get the associated page revisions, ordered by created date.
      * Only provides actual saved page revision instances, Not drafts.
+     * @return HasMany<PageRevision, $this>
      */
     public function revisions(): HasMany
     {
-        return $this->allRevisions()
-            ->where('type', '=', 'version')
+        $relation = $this->allRevisions()
             ->orderBy('created_at', 'desc')
             ->orderBy('id', 'desc');
+        return $this->deletableOrderedRelation($relation);
     }
 
     /**
@@ -85,15 +86,13 @@ class Page extends BookChild
      */
     public function currentRevision(): HasOne
     {
-        return $this->hasOne(PageRevision::class)
-            ->where('type', '=', 'version')
-            ->orderBy('created_at', 'desc')
+        $relation = $this->hasOne(PageRevision::class)
             ->orderBy('id', 'desc');
+        return $this->deletableOrderedRelation($relation);
     }
 
     /**
      * Get all revision instances assigned to this page.
-     * Includes all types of revisions.
      */
     public function allRevisions(): HasMany
     {
@@ -101,11 +100,21 @@ class Page extends BookChild
     }
 
     /**
+     * Get all user update drafts which have been created for this page.
+     */
+    public function updateDrafts(): HasMany
+    {
+        return $this->hasMany(PageUpdateDraft::class);
+    }
+
+    /**
      * Get the attachments assigned to this page.
      */
     public function attachments(): HasMany
     {
-        return $this->hasMany(Attachment::class, 'uploaded_to')->orderBy('order', 'asc');
+        $relation = $this->hasMany(Attachment::class, 'uploaded_to')
+            ->orderBy('order', 'asc');
+        return $this->deletableOrderedRelation($relation);
     }
 
     /**
@@ -115,9 +124,9 @@ class Page extends BookChild
     {
         $parts = [
             'books',
-            urlencode($this->book_slug ?? $this->book->slug),
+            urlencode($this->book_slug ?? $this->book->slug ?? ''),
             $this->draft ? 'draft' : 'page',
-            $this->draft ? $this->id : urlencode($this->slug),
+            $this->draft ? $this->id : urlencode($this->slug ?? ''),
             trim($path, '/'),
         ];
 
@@ -151,5 +160,16 @@ class Page extends BookChild
     public function relatedData(): HasOne
     {
         return $this->hasOne(EntityPageData::class, 'page_id', 'id');
+    }
+
+    /**
+     * Update this page's own revision counter, incrementing it up by one upon
+     * any existing revision and/or the existing revision count.
+     */
+    public function incrementRevisionCount(): void
+    {
+        $maxRevNum = $this->revisions()->max('revision_number') ?? 0;
+        $newCount = max($this->revision_count + 1, $maxRevNum + 1);
+        $this->revision_count = $newCount;
     }
 }

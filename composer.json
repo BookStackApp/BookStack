@@ -8,7 +8,7 @@
     "license": "MIT",
     "type": "project",
     "require": {
-        "php": "^8.2.0",
+        "php": "^8.3.0",
         "ext-curl": "*",
         "ext-dom": "*",
         "ext-fileinfo": "*",
@@ -20,11 +20,11 @@
         "dompdf/dompdf": "^3.1",
         "ezyang/htmlpurifier": "^4.19",
         "guzzlehttp/guzzle": "^7.4",
-        "intervention/image": "^3.5",
+        "intervention/image": "^4.2.2",
         "knplabs/knp-snappy": "^1.5",
-        "laravel/framework": "^v12.26.4",
+        "laravel/framework": "^v13.35.0",
         "laravel/socialite": "^5.10",
-        "laravel/tinker": "^2.8",
+        "laravel/tinker": "^v3.0.2",
         "league/commonmark": "^2.3",
         "league/flysystem-aws-s3-v3": "^3.0",
         "league/html-to-markdown": "^5.0.0",
@@ -47,9 +47,12 @@
         "mockery/mockery": "^1.5",
         "nunomaduro/collision": "^8.6",
         "larastan/larastan": "^v3.0",
-        "phpunit/phpunit": "^11.5",
+        "phpunit/phpunit": "^12.5.38",
         "squizlabs/php_codesniffer": "^4.0.1",
         "ssddanbrown/asserthtml": "^3.1"
+    },
+    "suggest": {
+        "ext-ldap": "*"
     },
     "autoload": {
         "psr-4": {
@@ -104,7 +107,7 @@
         "preferred-install": "dist",
         "sort-packages": true,
         "platform": {
-            "php": "8.2.0"
+            "php": "8.3.0"
         },
         "policy": {
             "cooldown": {

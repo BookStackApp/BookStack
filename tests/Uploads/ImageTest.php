@@ -36,6 +36,27 @@ class ImageTest extends TestCase
         ]);
     }
 
+    public function test_gallery_image_upload_requires_page_update_permission()
+    {
+        $page = $this->entities->page();
+        $editor = $this->users->editor();
+        /** @var Role $editorRole */
+        $editorRole = $editor->roles()->first();
+        $this->actingAs($editor);
+
+        $this->permissions->disableEntityInheritedPermissions($page);
+        $this->permissions->setEntityPermissionsForRole($page, ['view'], $editorRole);
+
+        $file = $this->files->uploadedImage('my-image.png', '');
+        $resp = $this->call('POST', '/images/gallery', ['uploaded_to' => $page->id], [], ['file' => $file], ['CONTENT_TYPE' => 'image/png']);
+        $this->assertPermissionError($resp);
+
+        $this->permissions->setEntityPermissionsForRole($page, ['view', 'update'], $editorRole);
+
+        $resp = $this->call('POST', '/images/gallery', ['uploaded_to' => $page->id], [], ['file' => $file], ['CONTENT_TYPE' => 'image/png']);
+        $resp->assertSuccessful();
+    }
+
     public function test_image_upload_with_page_reference_requires_visibility_and_update_permissions_of_target_page()
     {
         $page = $this->entities->page();
@@ -291,6 +312,30 @@ class ImageTest extends TestCase
         $resp->assertStatus(404);
     }
 
+    public function test_image_file_update_requires_related_page_update_permission()
+    {
+        $editor = $this->users->editor();
+        $this->actingAs($editor);
+        /** @var Role $editorRole */
+        $editorRole = $editor->roles()->first();
+        $page = $this->entities->page();
+
+        $this->files->uploadGalleryImageToPage($this, $page);
+        $image = Image::query()->where('type', '=', 'gallery')->where('uploaded_to', '=', $page->id)->first();
+
+        $this->permissions->disableEntityInheritedPermissions($page);
+        $this->permissions->setEntityPermissionsForRole($page, ['view'], $editorRole);
+
+        $newUpload = $this->files->uploadedImage('replacement.png');
+        $resp = $this->call('PUT', "/images/{$image->id}/file", [], [], ['file' => $newUpload]);
+        $this->assertPermissionError($resp);
+
+        $this->permissions->setEntityPermissionsForRole($page, ['view', 'update'], $editorRole);
+
+        $resp = $this->call('PUT', "/images/{$image->id}/file", [], [], ['file' => $newUpload]);
+        $resp->assertSuccessful();
+    }
+
     public function test_image_update_fails_if_page_is_in_recycle_bin()
     {
         $this->asEditor();
@@ -321,6 +366,29 @@ class ImageTest extends TestCase
 
         $resp = $this->put("/images/{$image->id}", ['name' => 'Updated image name']);
         $resp->assertStatus(404);
+    }
+
+    public function test_update_requires_related_page_update_permission()
+    {
+        $editor = $this->users->editor();
+        $this->actingAs($editor);
+        /** @var Role $editorRole */
+        $editorRole = $editor->roles()->first();
+        $page = $this->entities->page();
+
+        $this->files->uploadGalleryImageToPage($this, $page);
+        $image = Image::query()->where('type', '=', 'gallery')->where('uploaded_to', '=', $page->id)->first();
+
+        $this->permissions->disableEntityInheritedPermissions($page);
+        $this->permissions->setEntityPermissionsForRole($page, ['view'], $editorRole);
+
+        $resp = $this->put("/images/{$image->id}", ['name' => 'Updated image name']);
+        $this->assertPermissionError($resp);
+
+        $this->permissions->setEntityPermissionsForRole($page, ['view', 'update'], $editorRole);
+
+        $resp = $this->put("/images/{$image->id}", ['name' => 'Updated image name']);
+        $resp->assertSuccessful();
     }
 
     public function test_gallery_get_list_format()
@@ -795,6 +863,29 @@ class ImageTest extends TestCase
         $resp->assertStatus(404);
     }
 
+    public function test_image_delete_requires_permission_to_update_related_page()
+    {
+        $editor = $this->users->editor();
+        /** @var Role $editorRole */
+        $editorRole = $editor->roles()->first();
+        $this->actingAs($editor);
+        $page = $this->entities->page();
+
+        $this->files->uploadGalleryImageToPage($this, $page);
+        $image = Image::query()->where('type', '=', 'gallery')->where('uploaded_to', '=', $page->id)->first();
+
+        $this->permissions->disableEntityInheritedPermissions($page);
+        $this->permissions->setEntityPermissionsForRole($page, ['view'], $editorRole);
+
+        $resp = $this->delete("/images/{$image->id}");
+        $this->assertPermissionError($resp);
+
+        $this->permissions->setEntityPermissionsForRole($page, ['view', 'update'], $editorRole);
+
+        $resp = $this->delete("/images/{$image->id}");
+        $resp->assertSuccessful();
+    }
+
     public function test_image_manager_delete_button_only_shows_with_permission()
     {
         $page = $this->entities->page();
@@ -819,6 +910,34 @@ class ImageTest extends TestCase
         $this->withHtml($resp)->assertElementExists('button#image-manager-delete');
 
         $this->files->deleteAtRelativePath($relPath);
+    }
+
+    public function test_image_manager_upload_options_only_shown_with_permission()
+    {
+        $page = $this->entities->page();
+        $editor = $this->users->editor();
+
+        $resp = $this->actingAs($editor)->get($page->getUrl('/edit'));
+        $this->withHtml($resp)->assertElementExists('[refs~="image-manager@uploadButton"]');
+        $this->withHtml($resp)->assertElementExists('[refs="image-manager@dropzoneContainer"]');
+        $resp->assertDontSee('You do not have permission to upload new images.');
+
+        // Viewer with page-update permission but no image-create-all permission
+        $viewer = $this->users->viewer();
+        $this->permissions->setEntityPermissionsForRole($page, ['view', 'update'], $viewer->roles()->first());
+
+        $resp = $this->actingAs($viewer)->get($page->getUrl('/edit'));
+        $this->withHtml($resp)->assertElementNotExists('[refs~="image-manager@uploadButton"]');
+        $this->withHtml($resp)->assertElementNotExists('[refs="image-manager@dropzoneContainer"]');
+        $resp->assertSee('You do not have permission to upload new images.');
+
+        // Grant image-create-all, upload options should now be enabled
+        $this->permissions->grantUserRolePermissions($viewer, ['image-create-all']);
+
+        $resp = $this->actingAs($viewer)->get($page->getUrl('/edit'));
+        $this->withHtml($resp)->assertElementExists('[refs~="image-manager@uploadButton"]');
+        $this->withHtml($resp)->assertElementExists('[refs="image-manager@dropzoneContainer"]');
+        $resp->assertDontSee('You do not have permission to upload new images.');
     }
 
     public function test_image_manager_regen_thumbnails()

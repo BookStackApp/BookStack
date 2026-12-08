@@ -20,8 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int    $created_by
  * @property Carbon $created_at
  * @property Carbon $updated_at
- * @property string $type
- * @property string $summary
+ * @property string $changelog
  * @property string $markdown
  * @property string $html
  * @property string $text
@@ -33,8 +32,8 @@ class PageRevision extends Model implements Loggable
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'text', 'summary'];
-    protected $hidden = ['html', 'markdown', 'text'];
+    protected $fillable = ['name', 'text', 'changelog'];
+    protected $hidden = ['html', 'markdown', 'text', 'updated_at'];
 
     /**
      * Get the user that created the page revision.
@@ -57,7 +56,7 @@ class PageRevision extends Model implements Loggable
      */
     public function getUrl(string $path = ''): string
     {
-        return $this->page->getUrl('/revisions/' . $this->id . '/' . ltrim($path, '/'));
+        return $this->page->getUrl('/revision/' . $this->revision_number . '/' . ltrim($path, '/'));
     }
 
     /**
@@ -66,7 +65,6 @@ class PageRevision extends Model implements Loggable
     public function getPreviousRevision(): ?PageRevision
     {
         $id = static::newQuery()->where('page_id', '=', $this->page_id)
-            ->where('type', '=', 'version')
             ->where('id', '<', $this->id)
             ->max('id');
 

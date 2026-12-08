@@ -2,9 +2,16 @@
 
 namespace BookStack\Entities\Repos;
 
+use BookStack\Activity\ActivityType;
 use BookStack\Entities\Models\Page;
 use BookStack\Entities\Models\PageRevision;
 use BookStack\Entities\Queries\PageRevisionQueries;
+use BookStack\Exceptions\RevisionDeleteException;
+use BookStack\Facades\Activity;
+use BookStack\Util\HtmlContentFilter;
+use BookStack\Util\HtmlContentFilterConfig;
+use Exception;
+use Ssddanbrown\HtmlDiff\Diff;
 
 class RevisionRepo
 {
@@ -14,39 +21,9 @@ class RevisionRepo
     }
 
     /**
-     * Delete all drafts revisions, for the given page, belonging to the current user.
-     */
-    public function deleteDraftsForCurrentUser(Page $page): void
-    {
-        $this->queries->latestCurrentUserDraftsForPageId($page->id)->delete();
-    }
-
-    /**
-     * Get a user update_draft page revision to update for the given page.
-     * Checks for an existing revision before providing a fresh one.
-     */
-    public function getNewDraftForCurrentUser(Page $page): PageRevision
-    {
-        $draft = $this->queries->findLatestCurrentUserDraftsForPageId($page->id);
-
-        if ($draft) {
-            return $draft;
-        }
-
-        $draft = new PageRevision();
-        $draft->page_id = $page->id;
-        $draft->slug = $page->slug;
-        $draft->book_slug = $page->book->slug;
-        $draft->created_by = user()->id;
-        $draft->type = 'update_draft';
-
-        return $draft;
-    }
-
-    /**
      * Store a new revision in the system for the given page.
      */
-    public function storeNewForPage(Page $page, ?string $summary = null): PageRevision
+    public function storeNewForPage(Page $page, ?string $changelog = null): PageRevision
     {
         $revision = new PageRevision();
 
@@ -59,9 +36,11 @@ class RevisionRepo
         $revision->book_slug = $page->book->slug;
         $revision->created_by = user()->id;
         $revision->created_at = $page->updated_at;
-        $revision->type = 'version';
-        $revision->summary = $summary;
-        $revision->revision_number = $page->revision_count;
+        $revision->changelog = $changelog;
+
+        $pageDraftMaxRevision = $this->queries->maxRevisionVersionNumberForPageId($page->id);
+        $revision->revision_number = max($page->revision_count, $pageDraftMaxRevision + 1);
+
         $revision->save();
 
         $this->deleteOldRevisions($page);
@@ -89,5 +68,35 @@ class RevisionRepo
         if ($revisionsToDelete->count() > 0) {
             PageRevision::query()->whereIn('id', $revisionsToDelete->pluck('id'))->delete();
         }
+    }
+
+    /**
+     * Get the changes for a revision, compared to its previous revision, as a HTML diff.
+     */
+    public function getRevisionChangesDiff(PageRevision $revision, PageRevision|null $priorRevision): string
+    {
+        $prevContent = $priorRevision->html ?? '';
+
+        $rawDiff = Diff::excecute($prevContent, $revision->html);
+        $filterConfig = HtmlContentFilterConfig::fromConfigString(config('app.content_filtering'));
+        $filter = new HtmlContentFilter($filterConfig);
+
+        return $filter->filterString($rawDiff);
+    }
+
+    /**
+     * Destroy the given revision from the system.
+     * Throws an exception if the user is attempting to delete the latest revision.
+     * @throws RevisionDeleteException
+     */
+    public function destroyRevision(PageRevision $revision): void
+    {
+        $currentRevision = $revision->page->currentRevision;
+        if (($currentRevision->id ?? 0) === $revision->id) {
+            throw new RevisionDeleteException(trans('entities.revision_cannot_delete_latest'));
+        }
+
+        $revision->delete();
+        Activity::add(ActivityType::REVISION_DELETE, $revision);
     }
 }

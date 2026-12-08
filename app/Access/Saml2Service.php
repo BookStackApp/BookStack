@@ -202,7 +202,7 @@ class Saml2Service
     protected function loadOneloginServiceProviderDetails(): array
     {
         $spDetails = [
-            'entityId'                 => url('/saml2/metadata'),
+            'entityId' => url('/saml2/metadata'),
             'assertionConsumerService' => [
                 'url' => url('/saml2/acs'),
             ],
@@ -212,7 +212,7 @@ class Saml2Service
         ];
 
         return [
-            'baseurl' => url('/saml2'),
+            'baseurl' => url('/'),
             'sp'      => $spDetails,
         ];
     }

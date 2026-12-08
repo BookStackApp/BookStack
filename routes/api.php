@@ -100,6 +100,12 @@ Route::get('recycle-bin', [EntityControllers\RecycleBinApiController::class, 'li
 Route::put('recycle-bin/{deletionId}', [EntityControllers\RecycleBinApiController::class, 'restore']);
 Route::delete('recycle-bin/{deletionId}', [EntityControllers\RecycleBinApiController::class, 'destroy']);
 
+Route::get('revisions', [EntityControllers\PageRevisionApiController::class, 'list']);
+Route::get('revisions/{id}', [EntityControllers\PageRevisionApiController::class, 'read']);
+Route::put('revisions/{id}', [EntityControllers\PageRevisionApiController::class, 'restore']);
+Route::get('revisions/{id}/changes', [EntityControllers\PageRevisionApiController::class, 'changes']);
+Route::delete('revisions/{id}', [EntityControllers\PageRevisionApiController::class, 'delete']);
+
 Route::get('roles', [RoleApiController::class, 'list']);
 Route::post('roles', [RoleApiController::class, 'create']);
 Route::get('roles/{id}', [RoleApiController::class, 'read']);

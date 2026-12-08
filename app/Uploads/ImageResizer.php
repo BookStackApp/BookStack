@@ -157,6 +157,7 @@ class ImageResizer
      * Create an intervention image instance from the given image data.
      * Performs some manual library usage to ensure the image is specifically loaded
      * from given binary data instead of data being misinterpreted.
+     * @throws ImageUploadException
      */
     protected function interventionFromImageData(string $imageData, ?string $fileType): InterventionImage
     {
@@ -175,7 +176,7 @@ class ImageResizer
         $decoder = $isGif ? NativeObjectDecoder::class : BinaryImageDecoder::class;
         $input = $isGif ? @imagecreatefromstring($imageData) : $imageData;
 
-        $image = $manager->read($input, $decoder);
+        $image = $manager->decode($input, $decoder);
 
         if ($isGif) {
             $image->setOrigin(new Origin('image/gif'));
@@ -213,16 +214,16 @@ class ImageResizer
                 $image->rotate(180)->flip();
                 break;
             case 5:
-                $image->rotate(270)->flip();
-                break;
-            case 6:
-                $image->rotate(270);
-                break;
-            case 7:
                 $image->rotate(90)->flip();
                 break;
-            case 8:
+            case 6:
                 $image->rotate(90);
+                break;
+            case 7:
+                $image->rotate(270)->flip();
+                break;
+            case 8:
+                $image->rotate(270);
                 break;
         }
     }
