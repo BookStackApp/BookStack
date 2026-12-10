@@ -175,7 +175,6 @@ Route::middleware('auth')->group(function () {
     // AJAX routes
     Route::put('/ajax/page/{id}/save-draft', [EntityControllers\PageController::class, 'saveDraft']);
     Route::get('/ajax/page/{id}', [EntityControllers\PageController::class, 'getPageAjax']);
-    Route::delete('/ajax/page/{id}', [EntityControllers\PageController::class, 'ajaxDestroy']);
 
     // Tag routes
     Route::get('/tags', [ActivityControllers\TagController::class, 'index']);
