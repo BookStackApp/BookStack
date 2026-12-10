@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace BookStack\Entities\Controllers;
 
-use BookStack\Activity\ActivityType;
 use BookStack\Entities\Models\Page;
 use BookStack\Entities\Models\PageRevision;
 use BookStack\Entities\Queries\PageQueries;
@@ -14,7 +13,6 @@ use BookStack\Entities\Repos\RevisionRepo;
 use BookStack\Entities\Tools\PageContent;
 use BookStack\Exceptions\NotFoundException;
 use BookStack\Exceptions\RevisionDeleteException;
-use BookStack\Facades\Activity;
 use BookStack\Http\Controller;
 use BookStack\Permissions\Permission;
 use BookStack\Util\SimpleListOptions;

@@ -51,9 +51,9 @@ class PageTemplateController extends Controller
      *
      * @throws NotFoundException
      */
-    public function get(int $templateId)
+    public function get(string $templateId)
     {
-        $page = $this->pageQueries->findVisibleByIdOrFail($templateId);
+        $page = $this->pageQueries->findVisibleByIdOrFail(intval($templateId));
 
         if (!$page->template) {
             throw new NotFoundException();

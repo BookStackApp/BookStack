@@ -23,9 +23,9 @@ class PageExportApiController extends ApiController
      *
      * @throws Throwable
      */
-    public function exportPdf(int $id)
+    public function exportPdf(string $id)
     {
-        $page = $this->queries->findVisibleByIdOrFail($id);
+        $page = $this->queries->findVisibleByIdOrFail(intval($id));
         $pdfContent = $this->exportFormatter->pageToPdf($page);
 
         return $this->createDownload()->directly($pdfContent, $page->slug . '.pdf');
@@ -36,9 +36,9 @@ class PageExportApiController extends ApiController
      *
      * @throws Throwable
      */
-    public function exportHtml(int $id)
+    public function exportHtml(string $id)
     {
-        $page = $this->queries->findVisibleByIdOrFail($id);
+        $page = $this->queries->findVisibleByIdOrFail(intval($id));
         $htmlContent = $this->exportFormatter->pageToContainedHtml($page);
 
         return $this->createDownload()->directly($htmlContent, $page->slug . '.html');
@@ -47,9 +47,9 @@ class PageExportApiController extends ApiController
     /**
      * Export a page as a plain text file.
      */
-    public function exportPlainText(int $id)
+    public function exportPlainText(string $id)
     {
-        $page = $this->queries->findVisibleByIdOrFail($id);
+        $page = $this->queries->findVisibleByIdOrFail(intval($id));
         $textContent = $this->exportFormatter->pageToPlainText($page);
 
         return $this->createDownload()->directly($textContent, $page->slug . '.txt');
@@ -58,9 +58,9 @@ class PageExportApiController extends ApiController
     /**
      * Export a page as a markdown file.
      */
-    public function exportMarkdown(int $id)
+    public function exportMarkdown(string $id)
     {
-        $page = $this->queries->findVisibleByIdOrFail($id);
+        $page = $this->queries->findVisibleByIdOrFail(intval($id));
         $markdown = $this->exportFormatter->pageToMarkdown($page);
 
         return $this->createDownload()->directly($markdown, $page->slug . '.md');
@@ -69,9 +69,9 @@ class PageExportApiController extends ApiController
     /**
      * Export a page as a contained ZIP file.
      */
-    public function exportZip(int $id, ZipExportBuilder $builder)
+    public function exportZip(ZipExportBuilder $builder, string $id)
     {
-        $page = $this->queries->findVisibleByIdOrFail($id);
+        $page = $this->queries->findVisibleByIdOrFail(intval($id));
         $zip = $builder->buildForPage($page);
 
         return $this->createDownload()->streamedFileDirectly($zip, $page->slug . '.zip', true);

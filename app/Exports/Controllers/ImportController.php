@@ -59,9 +59,9 @@ class ImportController extends Controller
      * Show a pending import, with a form to allow progressing
      * with the import process.
      */
-    public function show(int $id)
+    public function show(string $id)
     {
-        $import = $this->imports->findVisible($id);
+        $import = $this->imports->findVisible(intval($id));
 
         $this->setPageTitle(trans('entities.import_continue'));
 
@@ -74,9 +74,9 @@ class ImportController extends Controller
     /**
      * Run the import process against an uploaded import ZIP.
      */
-    public function run(int $id, Request $request)
+    public function run(Request $request, string $id)
     {
-        $import = $this->imports->findVisible($id);
+        $import = $this->imports->findVisible(intval($id));
         $parent = null;
 
         if ($import->type === 'page' || $import->type === 'chapter') {
@@ -101,9 +101,9 @@ class ImportController extends Controller
     /**
      * Delete an active pending import from the filesystem and database.
      */
-    public function delete(int $id)
+    public function delete(string $id)
     {
-        $import = $this->imports->findVisible($id);
+        $import = $this->imports->findVisible(intval($id));
         $this->imports->deleteImport($import);
 
         return redirect('/import');

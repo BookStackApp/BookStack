@@ -67,9 +67,9 @@ class ImportApiController extends ApiController
      * and the structure of this will change depending on import "type".
      * Requires permission to import content.
      */
-    public function read(int $id): JsonResponse
+    public function read(string $id): JsonResponse
     {
-        $import = $this->imports->findVisible($id);
+        $import = $this->imports->findVisible(intval($id));
 
         $import->setAttribute('details', $import->decodeMetadata());
 
@@ -82,9 +82,9 @@ class ImportApiController extends ApiController
      * On success, this endpoint returns the imported item.
      * Requires permission to import content.
      */
-    public function run(int $id, Request $request): JsonResponse
+    public function run(Request $request, string $id): JsonResponse
     {
-        $import = $this->imports->findVisible($id);
+        $import = $this->imports->findVisible(intval($id));
         $parent = null;
         $rules = $this->rules()['run'];
 
@@ -109,9 +109,9 @@ class ImportApiController extends ApiController
      * Delete a pending ZIP import from the system.
      * Requires permission to import content.
      */
-    public function delete(int $id): Response
+    public function delete(string $id): Response
     {
-        $import = $this->imports->findVisible($id);
+        $import = $this->imports->findVisible(intval($id));
         $this->imports->deleteImport($import);
 
         return response('', 204);

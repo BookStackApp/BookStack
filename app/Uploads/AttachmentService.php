@@ -20,10 +20,10 @@ class AttachmentService
      *
      * @throws NotFoundException
      */
-    public function getVisibleAttachmentOrFail(string $id): Attachment
+    public function getVisibleAttachmentOrFail(int $id): Attachment
     {
         try {
-            return Attachment::visible()->findOrFail(intval($id));
+            return Attachment::visible()->findOrFail($id);
         } catch (ModelNotFoundException) {
             throw new NotFoundException(trans('errors.attachment_not_found'));
         }

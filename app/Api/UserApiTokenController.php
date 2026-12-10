@@ -15,13 +15,13 @@ class UserApiTokenController extends Controller
     /**
      * Show the form to create a new API token.
      */
-    public function create(Request $request, int $userId)
+    public function create(Request $request, string $userId)
     {
         $this->checkPermission(Permission::AccessApi);
-        $this->checkPermissionOrCurrentUser(Permission::UsersManage, $userId);
+        $this->checkPermissionOrCurrentUser(Permission::UsersManage, intval($userId));
         $this->updateContext($request);
 
-        $user = User::query()->findOrFail($userId);
+        $user = User::query()->findOrFail(intval($userId));
 
         $this->setPageTitle(trans('settings.user_api_token_create'));
 
@@ -34,17 +34,17 @@ class UserApiTokenController extends Controller
     /**
      * Store a new API token in the system.
      */
-    public function store(Request $request, int $userId)
+    public function store(Request $request, string $userId)
     {
         $this->checkPermission(Permission::AccessApi);
-        $this->checkPermissionOrCurrentUser(Permission::UsersManage, $userId);
+        $this->checkPermissionOrCurrentUser(Permission::UsersManage, intval($userId));
 
         $this->validate($request, [
             'name'       => ['required', 'max:250'],
             'expires_at' => ['date_format:Y-m-d'],
         ]);
 
-        $user = User::query()->findOrFail($userId);
+        $user = User::query()->findOrFail(intval($userId));
         $secret = Str::random(32);
 
         $token = (new ApiToken())->forceFill([
@@ -70,11 +70,11 @@ class UserApiTokenController extends Controller
     /**
      * Show the details for a user API token, with access to edit.
      */
-    public function edit(Request $request, int $userId, int $tokenId)
+    public function edit(Request $request, string $userId, string $tokenId)
     {
         $this->updateContext($request);
 
-        [$user, $token] = $this->checkPermissionAndFetchUserToken($userId, $tokenId);
+        [$user, $token] = $this->checkPermissionAndFetchUserToken(intval($userId), intval($tokenId));
         $secret = session()->pull('api-token-secret:' . $token->id, null);
 
         $this->setPageTitle(trans('settings.user_api_token'));
@@ -91,14 +91,14 @@ class UserApiTokenController extends Controller
     /**
      * Update the API token.
      */
-    public function update(Request $request, int $userId, int $tokenId)
+    public function update(Request $request, string $userId, string $tokenId)
     {
         $this->validate($request, [
             'name'       => ['required', 'max:250'],
             'expires_at' => ['date_format:Y-m-d'],
         ]);
 
-        [$user, $token] = $this->checkPermissionAndFetchUserToken($userId, $tokenId);
+        [$user, $token] = $this->checkPermissionAndFetchUserToken(intval($userId), intval($tokenId));
         $token->fill([
             'name'       => $request->input('name'),
             'expires_at' => $request->input('expires_at') ?: ApiToken::defaultExpiry(),
@@ -112,9 +112,9 @@ class UserApiTokenController extends Controller
     /**
      * Show the delete view for this token.
      */
-    public function delete(int $userId, int $tokenId)
+    public function delete(string $userId, string $tokenId)
     {
-        [$user, $token] = $this->checkPermissionAndFetchUserToken($userId, $tokenId);
+        [$user, $token] = $this->checkPermissionAndFetchUserToken(intval($userId), intval($tokenId));
 
         $this->setPageTitle(trans('settings.user_api_token_delete'));
 
@@ -127,9 +127,9 @@ class UserApiTokenController extends Controller
     /**
      * Destroy a token from the system.
      */
-    public function destroy(int $userId, int $tokenId)
+    public function destroy(string $userId, string $tokenId)
     {
-        [$user, $token] = $this->checkPermissionAndFetchUserToken($userId, $tokenId);
+        [$user, $token] = $this->checkPermissionAndFetchUserToken(intval($userId), intval($tokenId));
         $token->delete();
 
         $this->logActivity(ActivityType::API_TOKEN_DELETE, $token);

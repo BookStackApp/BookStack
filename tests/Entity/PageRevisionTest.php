@@ -172,6 +172,15 @@ class PageRevisionTest extends TestCase
         $this->assertActivityExists(ActivityType::REVISION_RESTORE, null, $detail);
     }
 
+    public function test_page_revision_restore_with_nonexistant_revision_results_in_404()
+    {
+        $page = $this->entities->page();
+        $targetRevNumber = $page->revisions()->max('revision_number') + 1;
+
+        $resp = $this->asEditor()->put($page->getUrl("/revision/{$targetRevNumber}/restore"));
+        $resp->assertStatus(404);
+    }
+
     public function test_page_revision_count_increments_on_update()
     {
         $page = $this->entities->page();
@@ -399,7 +408,7 @@ class PageRevisionTest extends TestCase
         $this->assertEquals(7, $maxNum);
     }
 
-    protected function createRevisions(Page $page, int $times, array $attrs = [])
+    protected function createRevisions(Page $page, int $times, array $attrs = []): void
     {
         $user = user();
 

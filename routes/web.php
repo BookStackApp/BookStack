@@ -195,7 +195,7 @@ Route::middleware('auth')->group(function () {
     // Search
     Route::get('/search', [SearchController::class, 'search']);
     Route::get('/search/book/{bookId}', [SearchController::class, 'searchBook']);
-    Route::get('/search/chapter/{bookId}', [SearchController::class, 'searchChapter']);
+    Route::get('/search/chapter/{chapterId}', [SearchController::class, 'searchChapter']);
     Route::get('/search/entity/siblings', [SearchController::class, 'searchSiblings']);
     Route::get('/search/entity-selector', [SearchController::class, 'searchForSelector']);
     Route::get('/search/entity-selector-templates', [SearchController::class, 'templatesForSelector']);

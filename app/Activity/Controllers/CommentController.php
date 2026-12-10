@@ -24,7 +24,7 @@ class CommentController extends Controller
      *
      * @throws ValidationException|\Exception
      */
-    public function savePageComment(Request $request, int $pageId)
+    public function savePageComment(Request $request, string $pageId)
     {
         $input = $this->validate($request, [
             'html'      => ['required', 'string'],
@@ -32,7 +32,7 @@ class CommentController extends Controller
             'content_ref' => ['string'],
         ]);
 
-        $page = $this->pageQueries->findVisibleById($pageId);
+        $page = $this->pageQueries->findVisibleById(intval($pageId));
         if ($page === null) {
             return response('Not found', 404);
         }
@@ -53,13 +53,13 @@ class CommentController extends Controller
      *
      * @throws ValidationException
      */
-    public function update(Request $request, int $commentId)
+    public function update(Request $request, string $id)
     {
         $input = $this->validate($request, [
             'html' => ['required', 'string'],
         ]);
 
-        $comment = $this->commentRepo->getVisibleById($commentId);
+        $comment = $this->commentRepo->getVisibleById(intval($id));
         $this->checkOwnablePermission(Permission::CommentUpdate, $comment);
 
         $comment = $this->commentRepo->update($comment, $input['html']);
@@ -73,9 +73,9 @@ class CommentController extends Controller
     /**
      * Mark a comment as archived.
      */
-    public function archive(int $id)
+    public function archive(string $id)
     {
-        $comment = $this->commentRepo->getVisibleById($id);
+        $comment = $this->commentRepo->getVisibleById(intval($id));
         if (!userCan(Permission::CommentUpdate, $comment) && !userCan(Permission::CommentDelete, $comment)) {
             $this->showPermissionError();
         }
@@ -85,16 +85,16 @@ class CommentController extends Controller
         $tree = new CommentTree($comment->entity);
         return view('comments.comment-branch', [
             'readOnly' => false,
-            'branch' => $tree->getCommentNodeForId($id),
+            'branch' => $tree->getCommentNodeForId(intval($id)),
         ]);
     }
 
     /**
      * Unmark a comment as archived.
      */
-    public function unarchive(int $id)
+    public function unarchive(string $id)
     {
-        $comment = $this->commentRepo->getVisibleById($id);
+        $comment = $this->commentRepo->getVisibleById(intval($id));
         if (!userCan(Permission::CommentUpdate, $comment) && !userCan(Permission::CommentDelete, $comment)) {
             $this->showPermissionError();
         }
@@ -104,16 +104,16 @@ class CommentController extends Controller
         $tree = new CommentTree($comment->entity);
         return view('comments.comment-branch', [
             'readOnly' => false,
-            'branch' => $tree->getCommentNodeForId($id),
+            'branch' => $tree->getCommentNodeForId(intval($id)),
         ]);
     }
 
     /**
      * Delete a comment from the system.
      */
-    public function destroy(int $id)
+    public function destroy(string $id)
     {
-        $comment = $this->commentRepo->getVisibleById($id);
+        $comment = $this->commentRepo->getVisibleById(intval($id));
         $this->checkOwnablePermission(Permission::CommentDelete, $comment);
 
         $this->commentRepo->delete($comment);
