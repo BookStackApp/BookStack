@@ -149,6 +149,20 @@ class DrawioTest extends TestCase
         ]);
     }
 
+    public function test_drawing_base64_upload_cannot_bypass_validation_to_store_html()
+    {
+        $page = $this->entities->page();
+        $editor = $this->users->editor();
+        $this->actingAs($editor);
+
+        $base64Png = base64_encode($this->files->pngImageData());
+        $upload = $this->postJson('images/drawio', [
+            'uploaded_to' => $page->id,
+            'image'       => "x,{$base64Png};base64," . base64_encode('<p>hello there</p>'),
+        ]);
+        $upload->assertStatus(422);
+    }
+
     public function test_drawio_url_can_be_configured()
     {
         config()->set('services.drawio', 'http://cats.com?dog=tree');
