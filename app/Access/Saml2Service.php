@@ -272,6 +272,9 @@ class Saml2Service
     {
         $emailAttr = $this->config['email_attribute'];
         $externalId = $this->getExternalId($samlAttributes, $samlID);
+        if (!is_string($externalId)) {
+            $externalId = '';
+        }
 
         $defaultEmail = filter_var($samlID, FILTER_VALIDATE_EMAIL) ? $samlID : null;
         $email = $this->getSamlResponseAttribute($samlAttributes, $emailAttr, $defaultEmail);
@@ -357,7 +360,7 @@ class Saml2Service
             ]);
         }
 
-        if (empty(trim($userDetails['external_id'] ?? ''))) {
+        if (trim($userDetails['external_id']) === '') {
             throw new SamlException(trans('errors.saml_no_id'), '/login');
         }
 
