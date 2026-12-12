@@ -322,7 +322,7 @@ class Saml2Service
      * Get a property from an SAML response.
      * Handles properties potentially being an array.
      */
-    protected function getSamlResponseAttribute(array $samlAttributes, string $propertyKey, $defaultValue)
+    protected function getSamlResponseAttribute(array $samlAttributes, string $propertyKey, mixed $defaultValue): mixed
     {
         if (isset($samlAttributes[$propertyKey])) {
             return $this->simplifyValue($samlAttributes[$propertyKey], $defaultValue);
@@ -357,8 +357,12 @@ class Saml2Service
             ]);
         }
 
-        if (empty($userDetails['email'])) {
-            throw new SamlException(trans('errors.saml_no_email_address'));
+        if (empty(trim($userDetails['external_id'] ?? ''))) {
+            throw new SamlException(trans('errors.saml_no_id'), '/login');
+        }
+
+        if (empty(trim($userDetails['email'] ?? ''))) {
+            throw new SamlException(trans('errors.saml_no_email_address'), '/login');
         }
 
         if ($isLoggedIn) {
