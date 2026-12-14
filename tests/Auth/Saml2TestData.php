@@ -128,6 +128,32 @@ data;
         return base64_encode(gzdeflate($data));
     }
 
+    public static function idpMetadata(): string
+    {
+        $responseTemplate = <<<'xml'
+<?xml version="1.0" encoding="UTF-8"?>
+<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" entityID="http://saml.local/saml2/idp/metadata.php">
+   <md:IDPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol">
+       <md:KeyDescriptor use="signing">
+           <ds:KeyInfo>
+               <ds:X509Data>
+                   <ds:X509Certificate>{X509_CERT}</ds:X509Certificate>
+               </ds:X509Data>
+           </ds:KeyInfo>
+       </md:KeyDescriptor>
+       <md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+                               Location="http://saml.local/saml2/idp/SingleLogoutService.php"/>
+       <md:NameIDFormat>urn:oasis:names:tc:SAML:2.0:nameid-format:transient</md:NameIDFormat>
+       <md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+                               Location="http://saml.local/saml2/idp/SSOService.php"/>
+   </md:IDPSSODescriptor>
+</md:EntityDescriptor>
+xml;
+
+        $cert = Utils::formatCert(self::testCert(), false);
+        return str_replace('{X509_CERT}', $cert, $responseTemplate);
+    }
+
     public static function testCert(): string
     {
         self::ensureCertGenerated();
@@ -136,7 +162,7 @@ data;
         return $cert;
     }
 
-    public static function testPrivateKey(): string
+    protected static function testPrivateKey(): string
     {
         self::ensureCertGenerated();
         $privateKey = '';

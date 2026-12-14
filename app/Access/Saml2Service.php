@@ -6,13 +6,16 @@ use BookStack\Exceptions\JsonDebugException;
 use BookStack\Exceptions\SamlException;
 use BookStack\Exceptions\StoppedAuthenticationException;
 use BookStack\Exceptions\UserRegistrationException;
+use BookStack\Http\HttpRequestService;
 use BookStack\Users\Models\User;
 use Exception;
+use GuzzleHttp\Psr7\Request;
 use OneLogin\Saml2\Auth;
 use OneLogin\Saml2\Constants;
 use OneLogin\Saml2\Error;
 use OneLogin\Saml2\IdPMetadataParser;
 use OneLogin\Saml2\ValidationError;
+use Psr\Http\Client\ClientExceptionInterface;
 
 /**
  * Class Saml2Service
@@ -25,7 +28,8 @@ class Saml2Service
     public function __construct(
         protected RegistrationService $registrationService,
         protected LoginService $loginService,
-        protected GroupSyncService $groupSyncService
+        protected GroupSyncService $groupSyncService,
+        protected HttpRequestService $http,
     ) {
         $this->config = config('saml2');
     }
@@ -187,13 +191,38 @@ class Saml2Service
 
         $metaDataSettings = [];
         if (!$spOnly && $this->config['autoload_from_metadata']) {
-            $metaDataSettings = IdPMetadataParser::parseRemoteXML($settings['idp']['entityId']);
+            $metaDataSettings = $this->loadMetadataFromIdp($settings['idp']['entityId']);
         }
 
         $spSettings = $this->loadOneloginServiceProviderDetails();
         $settings = array_replace_recursive($settings, $spSettings, $metaDataSettings, $overrides);
 
         return new Auth($settings, $spOnly);
+    }
+
+    /**
+     * Use a HTTP client to fetch IDP metadata from its metadata endpoint,
+     * to be parsed as XML and return based as an array.
+     *
+     * @throws ClientExceptionInterface
+     */
+    protected function loadMetadataFromIdp(string $entityId): array
+    {
+        $requestClient = $this->http->buildClient(120, [
+            'allow_redirects' => [
+                'max' => 5,
+                'protocols' => ['http', 'https'],
+            ],
+        ]);
+
+        $metadataRequest = new Request('GET', $entityId);
+        $response = $requestClient->sendRequest($metadataRequest);
+
+        if ($response->getStatusCode() >= 300) {
+            throw new Exception("Error attempting to fetch SAML2 IDP metadata. [status={$response->getStatusCode()}]");
+        }
+
+        return IdPMetadataParser::parseXML($response->getBody()->getContents());
     }
 
     /**

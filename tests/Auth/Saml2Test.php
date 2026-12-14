@@ -4,6 +4,7 @@ namespace Tests\Auth;
 
 use BookStack\Users\Models\Role;
 use BookStack\Users\Models\User;
+use Illuminate\Http\Response;
 use OneLogin\Saml2\Utils;
 use Tests\TestCase;
 
@@ -528,6 +529,31 @@ class Saml2Test extends TestCase
         $this->assertFalse($this->isAuthenticated());
         $this->assertTrue(user()->isGuest());
         $resp->assertSeeText('The ID value from the external authentication system, for this user, is empty');
+    }
+
+    public function test_autoload_loads_idp_data_via_bookstacks_http_service()
+    {
+        config()->set([
+            'saml2.autoload_from_metadata' => true,
+            'saml2.onelogin.idp.entityId' => 'http://saml.local/saml2/idp/metadata.php',
+            'saml2.onelogin.idp.singleSignOnService.url' => null,
+            'saml2.onelogin.strict' => false,
+        ]);
+
+        $http = $this->mockHttpClient([
+            new \GuzzleHttp\Psr7\Response(200, ['Content-Type' => 'text/xml; charset=utf-8'], Saml2TestData::idpMetadata()),
+            new \GuzzleHttp\Psr7\Response(200, ['Content-Type' => 'text/xml; charset=utf-8'], Saml2TestData::idpMetadata()),
+        ]);
+
+        $this->post('/saml2/login');
+        $acsPost = $this->post('/saml2/acs', ['SAMLResponse' => Saml2TestData::acsPostData()]);
+        $resp = $this->followRedirects($acsPost);
+        $resp->assertLocation('/');
+        $resp->assertStatus(200);
+
+        $this->assertTrue($this->isAuthenticated());
+        $this->assertEquals(2, $http->requestCount());
+        $this->assertEquals('http://saml.local/saml2/idp/metadata.php', $http->requestAt(0)->getUri());
     }
 
     protected function getAuthnRequest(): string
