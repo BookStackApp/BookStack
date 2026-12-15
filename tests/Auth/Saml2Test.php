@@ -4,7 +4,7 @@ namespace Tests\Auth;
 
 use BookStack\Users\Models\Role;
 use BookStack\Users\Models\User;
-use Illuminate\Http\Response;
+use OneLogin\Saml2\Error;
 use OneLogin\Saml2\Utils;
 use Tests\TestCase;
 
@@ -529,6 +529,48 @@ class Saml2Test extends TestCase
         $this->assertFalse($this->isAuthenticated());
         $this->assertTrue(user()->isGuest());
         $resp->assertSeeText('The ID value from the external authentication system, for this user, is empty');
+    }
+
+    public function test_login_fails_if_InResponseTo_value_provided_in_saml_response_without_matching_session_value()
+    {
+        config()->set(['saml2.onelogin.strict' => true]);
+
+        $this->withoutExceptionHandling();
+        $acsPost = $this->post('/saml2/acs', ['SAMLResponse' => Saml2TestData::acsPostData('cat')]);
+
+        $err = null;
+        try {
+            $resp = $this->followRedirects($acsPost);
+        } catch (\Exception $e) {
+            $err = $e;
+        }
+
+        $this->assertFalse($this->isAuthenticated());
+        $this->assertTrue(user()->isGuest());
+        $this->assertInstanceOf(Error::class, $err);
+        $this->assertStringContainsString('The Response has an InResponseTo attribute: cat while no InResponseTo was expected', $err->getMessage());
+    }
+
+    public function test_login_succeeds_with_valid_InResponseTo_value_provided_in_saml_response()
+    {
+        config()->set(['saml2.onelogin.strict' => true]);
+
+        $loginPost = $this->post('/saml2/login');
+        $requestId = session()->get('saml2_request_id');
+        $this->assertNotEmpty($requestId);
+
+        $acsPost = $this->post('/saml2/acs', ['SAMLResponse' => Saml2TestData::acsPostData($requestId)]);
+
+        $err = null;
+        try {
+            $resp = $this->followRedirects($acsPost);
+        } catch (\Exception $e) {
+            $err = $e;
+        }
+
+        $this->assertTrue($this->isAuthenticated());
+        $this->assertFalse(user()->isGuest());
+        $this->assertNull($err);
     }
 
     public function test_autoload_loads_idp_data_via_bookstacks_http_service()

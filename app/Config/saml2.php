@@ -154,6 +154,10 @@ return [
             'logoutResponseSigned'  => (bool) $SAML2_SP_x509,
             'authnRequestsSigned'   => (bool) $SAML2_SP_x509,
             'lowercaseUrlencoding'  => false,
+
+            // If true, SAMLResponses with an InResponseTo value will be rejected if no
+            // AuthNRequest ID is provided to the validation method.
+            'rejectUnsolicitedResponsesWithInResponseTo' => true,
         ],
     ],
 

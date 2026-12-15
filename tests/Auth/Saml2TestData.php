@@ -2,6 +2,8 @@
 
 namespace Tests\Auth;
 
+use Carbon\Carbon;
+use DOMDocument;
 use OneLogin\Saml2\Utils;
 use OpenSSLAsymmetricKey;
 use OpenSSLCertificate;
@@ -33,29 +35,29 @@ class Saml2TestData
      * ]
      * ].
      */
-    public static function acsPostData(): string
+    public static function acsPostData(string $inResponseTo = ''): string
     {
         $assertionXml = <<<'xml'
 <saml:Assertion xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion"
-                ID="_6842df9c659f13fe5196cd9ef6c2f028364ae943b1" Version="2.0" IssueInstant="2019-11-17T17:53:39Z">
+                ID="_6842df9c659f13fe5196cd9ef6c2f028364ae943b1" Version="2.0" IssueInstant="2020-01-01T01:02:00Z">
     <saml:Issuer>http://saml.local/saml2/idp/metadata.php</saml:Issuer>
     <saml:Subject>
-        <saml:NameID SPNameQualifier="http://bookstack.local/saml2/metadata"
+        <saml:NameID SPNameQualifier="http://localhost/saml2/metadata"
                      Format="urn:oasis:names:tc:SAML:2.0:nameid-format:transient">
             _2c7ab86eb8f1d1063443f219cc5868ff66708912e3
         </saml:NameID>
         <saml:SubjectConfirmation Method="urn:oasis:names:tc:SAML:2.0:cm:bearer">
-            <saml:SubjectConfirmationData NotOnOrAfter="2019-11-17T17:58:39Z"
-                                          Recipient="http://bookstack.local/saml2/acs"
-                                          InResponseTo="ONELOGIN_6a0f4f3993040f1987fd37068b5296229ad5361c"/>
+            <saml:SubjectConfirmationData NotOnOrAfter="2020-01-01T02:02:00Z"
+                                          Recipient="http://localhost/saml2/acs"
+                                          InResponseTo="SAMLREQUEST_ABC"/>
         </saml:SubjectConfirmation>
     </saml:Subject>
-    <saml:Conditions NotBefore="2019-11-17T17:53:09Z" NotOnOrAfter="2019-11-17T17:58:39Z">
+    <saml:Conditions NotBefore="2019-11-17T17:53:09Z" NotOnOrAfter="2020-01-01T02:02:00Z">
         <saml:AudienceRestriction>
-            <saml:Audience>http://bookstack.local/saml2/metadata</saml:Audience>
+            <saml:Audience>http://localhost/saml2/metadata</saml:Audience>
         </saml:AudienceRestriction>
     </saml:Conditions>
-    <saml:AuthnStatement AuthnInstant="2019-11-17T17:53:39Z" SessionNotOnOrAfter="2019-11-18T01:53:39Z"
+    <saml:AuthnStatement AuthnInstant="2020-01-01T01:02:00Z" SessionNotOnOrAfter="2020-01-01T02:02:00Z"
                          SessionIndex="_4fe7c0d1572d64b27f930aa6f236a6f42e930901cc">
         <saml:AuthnContext>
             <saml:AuthnContextClassRef>urn:oasis:names:tc:SAML:2.0:ac:classes:Password</saml:AuthnContextClassRef>
@@ -88,9 +90,9 @@ xml;
 
         $responseTemplate = <<<'xml'
 <samlp:Response xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol" xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion"
-                ID="_4dd4564dc794061ef1baa0467d79028ced3ce54bee" Version="2.0" IssueInstant="2019-11-17T17:53:39Z"
-                Destination="http://bookstack.local/saml2/acs"
-                InResponseTo="ONELOGIN_6a0f4f3993040f1987fd37068b5296229ad5361c">
+                ID="_4dd4564dc794061ef1baa0467d79028ced3ce54bee" Version="2.0" IssueInstant="2020-01-01T01:02:00Z"
+                Destination="http://localhost/saml2/acs"
+                InResponseTo="SAMLREQUEST_ABC">
     <saml:Issuer>http://saml.local/saml2/idp/metadata.php</saml:Issuer>
     <samlp:Status>
         <samlp:StatusCode Value="urn:oasis:names:tc:SAML:2.0:status:Success"/>
@@ -99,8 +101,30 @@ xml;
 </samlp:Response>
 xml;
 
+        if ($inResponseTo) {
+            $assertionXml = str_replace('SAMLREQUEST_ABC', $inResponseTo, $assertionXml);
+            $responseTemplate = str_replace('SAMLREQUEST_ABC', $inResponseTo, $responseTemplate);
+        } else {
+            $assertionXml = str_replace('InResponseTo="SAMLREQUEST_ABC"', '', $assertionXml);
+            $responseTemplate = str_replace('InResponseTo="SAMLREQUEST_ABC"', '', $responseTemplate);
+        }
+
+        $time = Carbon::now()->toIso8601ZuluString();
+        $hourFuture = Carbon::now()->addHour()->toIso8601ZuluString();
+        $assertionXml = str_replace('2020-01-01T01:02:00Z', $time, $assertionXml);
+        $assertionXml = str_replace('2020-01-01T02:02:00Z', $hourFuture, $assertionXml);
+        $responseTemplate = str_replace('2020-01-01T01:02:00Z', $time, $responseTemplate);
+
         // 1. Build and sign the <saml:Assertion> first
         $signedAssertion = Utils::addSign($assertionXml, static::testPrivateKey(), static::testCert());
+        // Utils::addSign() puts <ds:Signature> before <saml:Issuer> for bare assertions,
+        // which fails schema validation. Move it after the Issuer.
+        $dom = new DOMDocument();
+        $dom->loadXML($signedAssertion);
+        $signature = $dom->getElementsByTagNameNS('http://www.w3.org/2000/09/xmldsig#', 'Signature')->item(0);
+        $issuer = $dom->getElementsByTagNameNS('urn:oasis:names:tc:SAML:2.0:assertion', 'Issuer')->item(0);
+        $issuer->parentNode->insertBefore($signature, $issuer->nextSibling);
+        $signedAssertion = $dom->saveXML();
         // Strip the XML declaration before embedding inside <samlp:Response>
         $signedAssertion = preg_replace('/^<\?xml[^>]*\?>\s*/', '', $signedAssertion);
 
@@ -117,7 +141,7 @@ xml;
 <samlp:LogoutResponse xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol"
                       xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion"
                       ID="_f1a6350fc3e437ff34e2bb072d9b58ab547e90fabc" Version="2.0" IssueInstant="2019-11-17T18:28:51Z"
-                      Destination="http://bookstack.local/saml2/sls"
+                      Destination="http://localhost/saml2/sls"
                       InResponseTo="ONELOGIN_3358baa7051bc79037b9d07b9635d05f2167fd92">
     <saml:Issuer>http://saml.local/saml2/idp/metadata.php</saml:Issuer>
     <samlp:Status>
