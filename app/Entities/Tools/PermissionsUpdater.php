@@ -141,7 +141,7 @@ class PermissionsUpdater
     /**
      * Copy down the permissions of the given shelf to all child books.
      */
-    public function updateBookPermissionsFromShelf(Bookshelf $shelf, $checkUserPermissions = true): int
+    public function updateBookPermissionsFromShelf(Bookshelf $shelf, bool $checkUserPermissions = true): int
     {
         $shelfPermissions = $shelf->permissions()->get(['role_id', 'view', 'create', 'update', 'delete'])->toArray();
         $shelfBooks = $shelf->books()->get(['id', 'owned_by']);
@@ -149,7 +149,7 @@ class PermissionsUpdater
 
         /** @var Book $book */
         foreach ($shelfBooks as $book) {
-            if ($checkUserPermissions && !userCan(Permission::RestrictionsManage, $book)) {
+            if ($checkUserPermissions && (!userCan(Permission::RestrictionsManage, $book) || !userCan(Permission::View, $book))) {
                 continue;
             }
             $book->permissions()->delete();
