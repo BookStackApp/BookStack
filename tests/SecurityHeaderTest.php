@@ -255,6 +255,18 @@ class SecurityHeaderTest extends TestCase
         $resp->assertHeader('Expires', 'Sun, 12 Jul 2015 19:01:00 GMT');
     }
 
+    public function test_opener_policy_header_set_on_responses()
+    {
+        // Public access
+        $resp = $this->get('/');
+        $resp->assertHeader('Cross-Origin-Opener-Policy', 'same-origin');
+
+        // Authed access
+        $this->asEditor();
+        $resp = $this->get('/');
+        $resp->assertHeader('Cross-Origin-Opener-Policy', 'same-origin');
+    }
+
     /**
      * Get the value of the first CSP header of the given type.
      */

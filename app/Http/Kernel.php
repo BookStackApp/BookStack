@@ -27,7 +27,7 @@ class Kernel extends HttpKernel
      */
     protected $middlewareGroups = [
         'web' => [
-            \BookStack\Http\Middleware\ApplyCspRules::class,
+            \BookStack\Http\Middleware\ApplySecurityHeaders::class,
             \BookStack\Http\Middleware\EncryptCookies::class,
             \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
             \BookStack\Http\Middleware\StartSessionExtended::class,
@@ -39,7 +39,7 @@ class Kernel extends HttpKernel
             \BookStack\Http\Middleware\ClearPerRequestCaches::class,
         ],
         'api' => [
-            \BookStack\Http\Middleware\ApplyCspRules::class,
+            \BookStack\Http\Middleware\ApplySecurityHeaders::class,
             \BookStack\Http\Middleware\ThrottleApiRequests::class,
             \BookStack\Http\Middleware\EncryptCookies::class,
             \BookStack\Http\Middleware\StartSessionIfCookieExists::class,
