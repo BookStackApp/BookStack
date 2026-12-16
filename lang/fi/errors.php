@@ -20,11 +20,13 @@ return [
     'ldap_extension_not_installed' => 'PHP:n LDAP-laajennusta ei ole asennettu',
     'ldap_cannot_connect' => 'Yhteyttä LDAP-palvelimeen ei voida muodostaa, alustava yhteys epäonnistui',
     'saml_already_logged_in' => 'Olet jo kirjautunut sisään',
+    'saml_no_id' => 'The ID value from the external authentication system, for this user, is empty',
     'saml_no_email_address' => 'Tämän käyttäjän sähköpostiosoitetta ei löytynyt ulkoisesta todennuspalvelusta',
     'saml_invalid_response_id' => 'Tämän sovelluksen käynnistämä prosessi ei tunnista ulkoisen todennusjärjestelmän pyyntöä.
 Sovellus ei tunnista ulkoisen todennuspalvelun pyyntöä. Ongelman voi aiheuttaa siirtyminen selaimessa takaisin edelliseen näkymään kirjautumisen jälkeen.',
     'saml_fail_authed' => 'Sisäänkirjautuminen :system käyttäen epäonnistui, järjestelmä ei antanut valtuutusta',
     'oidc_already_logged_in' => 'Olet jo kirjautunut sisään',
+    'oidc_no_id' => 'The ID value from the external authentication system, for this user, is empty',
     'oidc_no_email_address' => 'Ulkoisen todennuspalvelun antamista tiedoista ei löytynyt tämän käyttäjän sähköpostiosoitetta',
     'oidc_fail_authed' => 'Sisäänkirjautuminen :system käyttäen epäonnistui, järjestelmä ei antanut valtuutusta',
     'social_no_action_defined' => 'Ei määriteltyä toimenpidettä',
@@ -125,6 +127,7 @@ Sovellus ei tunnista ulkoisen todennuspalvelun pyyntöä. Ongelman voi aiheuttaa
     'api_user_token_not_found' => 'Annetulle valtuutuskoodille ei löytynyt vastaavaa API-tunnistetta',
     'api_incorrect_token_secret' => 'API-tunnisteelle annettu salainen avain on virheellinen',
     'api_user_no_api_permission' => 'Käytetyn API-tunnisteen omistajalla ei ole oikeutta tehdä API-kutsuja',
+    'api_user_guest_no_access' => 'The guest account cannot be used for API calls while public access is disabled',
     'api_user_token_expired' => 'Käytetty valtuutuskoodi on vanhentunut',
     'api_cookie_auth_only_get' => 'Only GET requests are allowed when using the API with cookie-based authentication',
 

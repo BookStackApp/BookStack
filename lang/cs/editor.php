@@ -163,8 +163,8 @@ return [
     'toggle_label' => 'Přepnout popisek',
 
     // About view
-    'about' => 'Editor information & shortcuts',
-    'about_title' => 'Editor Information & Shortcuts',
+    'about' => 'Informace o editoru a klávesových zkratkách',
+    'about_title' => 'Informace o editoru & klávesových zkratkách',
     'editor_license' => 'Editor licence a autorská práva',
     'editor_lexical_license' => 'Tento editor je vytvořen jako fork :lexicalLink, který je distribuován pod licencí MIT.',
     'editor_lexical_license_link' => 'Kompletní údaje o licenci naleznete zde.',

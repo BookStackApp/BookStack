@@ -85,8 +85,8 @@ return [
     'user_invite_success_login' => 'Heslo bylo nasteaveno, nyní byste měli být schopni přihlásit se nastaveným heslem do aplikace :appName!',
 
     // Session
-    'session_refreshing' => 'Refreshing session...',
-    'session_refreshing_desc' => 'Your login session is being refreshed. This tab should close automatically once complete.',
+    'session_refreshing' => 'Obnovuji relaci...',
+    'session_refreshing_desc' => 'Vaše přihlašovací relace se aktualizuje. Po dokončení by se tato karta měla automaticky zavřít.',
 
     // Multi-factor Authentication
     'mfa_setup' => 'Nastavit vícefaktorové ověření',
