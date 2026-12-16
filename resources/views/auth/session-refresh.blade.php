@@ -17,14 +17,12 @@
 
             <input type="hidden" id="csrf_token" value="{{ csrf_token() }}">
             <script nonce="{{ $cspNonce }}">
-                if (window.opener) {
-                    const csrfValue = document.getElementById('csrf_token').value;
-                    window.opener.postMessage({
-                        csrf_token: csrfValue,
-                    }, {
-                        targetOrigin: window.location.origin,
-                    });
-                }
+                const bc = new BroadcastChannel("bookstack-session-refresh");
+                const csrfValue = document.getElementById('csrf_token').value;
+                bc.postMessage({
+                    csrf_token: csrfValue,
+                });
+                window.close();
             </script>
 
         </div>

@@ -23,9 +23,9 @@ class ChapterExportApiController extends ApiController
      *
      * @throws Throwable
      */
-    public function exportPdf(int $id)
+    public function exportPdf(string $id)
     {
-        $chapter = $this->queries->findVisibleByIdOrFail($id);
+        $chapter = $this->queries->findVisibleByIdOrFail(intval($id));
         $pdfContent = $this->exportFormatter->chapterToPdf($chapter);
 
         return $this->createDownload()->directly($pdfContent, $chapter->slug . '.pdf');
@@ -36,9 +36,9 @@ class ChapterExportApiController extends ApiController
      *
      * @throws Throwable
      */
-    public function exportHtml(int $id)
+    public function exportHtml(string $id)
     {
-        $chapter = $this->queries->findVisibleByIdOrFail($id);
+        $chapter = $this->queries->findVisibleByIdOrFail(intval($id));
         $htmlContent = $this->exportFormatter->chapterToContainedHtml($chapter);
 
         return $this->createDownload()->directly($htmlContent, $chapter->slug . '.html');
@@ -47,9 +47,9 @@ class ChapterExportApiController extends ApiController
     /**
      * Export a chapter as a plain text file.
      */
-    public function exportPlainText(int $id)
+    public function exportPlainText(string $id)
     {
-        $chapter = $this->queries->findVisibleByIdOrFail($id);
+        $chapter = $this->queries->findVisibleByIdOrFail(intval($id));
         $textContent = $this->exportFormatter->chapterToPlainText($chapter);
 
         return $this->createDownload()->directly($textContent, $chapter->slug . '.txt');
@@ -58,9 +58,9 @@ class ChapterExportApiController extends ApiController
     /**
      * Export a chapter as a markdown file.
      */
-    public function exportMarkdown(int $id)
+    public function exportMarkdown(string $id)
     {
-        $chapter = $this->queries->findVisibleByIdOrFail($id);
+        $chapter = $this->queries->findVisibleByIdOrFail(intval($id));
         $markdown = $this->exportFormatter->chapterToMarkdown($chapter);
 
         return $this->createDownload()->directly($markdown, $chapter->slug . '.md');
@@ -69,9 +69,9 @@ class ChapterExportApiController extends ApiController
     /**
      * Export a chapter as a contained ZIP file.
      */
-    public function exportZip(int $id, ZipExportBuilder $builder)
+    public function exportZip(ZipExportBuilder $builder, string $id)
     {
-        $chapter = $this->queries->findVisibleByIdOrFail($id);
+        $chapter = $this->queries->findVisibleByIdOrFail(intval($id));
         $zip = $builder->buildForChapter($chapter);
 
         return $this->createDownload()->streamedFileDirectly($zip, $chapter->slug . '.zip', true);

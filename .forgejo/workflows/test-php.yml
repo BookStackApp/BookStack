@@ -46,6 +46,8 @@ jobs:
       with:
         php-version: ${{ matrix.php }}
         extensions: ${{ env.phpextensions }}
+        coverage: none
+        ini-values: opcache.enable_cli=1, opcache.jit=tracing, opcache.jit_buffer_size=64M, memory_limit=512M
 
     - name: Get Composer Cache Directory
       id: composer-cache
@@ -56,8 +58,10 @@ jobs:
       uses: https://code.forgejo.org/actions/cache@v6
       with:
         path: ${{ steps.composer-cache.outputs.dir }}
-        key: ${{ runner.os }}-composer-${{ matrix.php }}
-        restore-keys: ${{ runner.os }}-composer-
+        key: ${{ runner.os }}-composer-${{ matrix.php }}-${{ hashFiles('composer.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-composer-${{ matrix.php }}-
+          ${{ runner.os }}-composer-
 
     - name: Install composer dependencies
       run: composer install --prefer-dist --no-interaction --ansi

@@ -23,9 +23,9 @@ class BookExportApiController extends ApiController
      *
      * @throws Throwable
      */
-    public function exportPdf(int $id)
+    public function exportPdf(string $id)
     {
-        $book = $this->queries->findVisibleByIdOrFail($id);
+        $book = $this->queries->findVisibleByIdOrFail(intval($id));
         $pdfContent = $this->exportFormatter->bookToPdf($book);
 
         return $this->createDownload()->directly($pdfContent, $book->slug . '.pdf');
@@ -36,9 +36,9 @@ class BookExportApiController extends ApiController
      *
      * @throws Throwable
      */
-    public function exportHtml(int $id)
+    public function exportHtml(string $id)
     {
-        $book = $this->queries->findVisibleByIdOrFail($id);
+        $book = $this->queries->findVisibleByIdOrFail(intval($id));
         $htmlContent = $this->exportFormatter->bookToContainedHtml($book);
 
         return $this->createDownload()->directly($htmlContent, $book->slug . '.html');
@@ -47,9 +47,9 @@ class BookExportApiController extends ApiController
     /**
      * Export a book as a plain text file.
      */
-    public function exportPlainText(int $id)
+    public function exportPlainText(string $id)
     {
-        $book = $this->queries->findVisibleByIdOrFail($id);
+        $book = $this->queries->findVisibleByIdOrFail(intval($id));
         $textContent = $this->exportFormatter->bookToPlainText($book);
 
         return $this->createDownload()->directly($textContent, $book->slug . '.txt');
@@ -58,9 +58,9 @@ class BookExportApiController extends ApiController
     /**
      * Export a book as a markdown file.
      */
-    public function exportMarkdown(int $id)
+    public function exportMarkdown(string $id)
     {
-        $book = $this->queries->findVisibleByIdOrFail($id);
+        $book = $this->queries->findVisibleByIdOrFail(intval($id));
         $markdown = $this->exportFormatter->bookToMarkdown($book);
 
         return $this->createDownload()->directly($markdown, $book->slug . '.md');
@@ -69,9 +69,9 @@ class BookExportApiController extends ApiController
     /**
      * Export a book as a contained ZIP export file.
      */
-    public function exportZip(int $id, ZipExportBuilder $builder)
+    public function exportZip(ZipExportBuilder $builder, string $id)
     {
-        $book = $this->queries->findVisibleByIdOrFail($id);
+        $book = $this->queries->findVisibleByIdOrFail(intval($id));
         $zip = $builder->buildForBook($book);
 
         return $this->createDownload()->streamedFileDirectly($zip, $book->slug . '.zip', true);

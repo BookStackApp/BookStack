@@ -85,8 +85,8 @@ return [
     'user_invite_success_login' => 'Wachtwoord ingesteld, je zou nu moeten kunnen inloggen met je ingestelde wachtwoord om toegang te krijgen tot :appName!',
 
     // Session
-    'session_refreshing' => 'Refreshing session...',
-    'session_refreshing_desc' => 'Your login session is being refreshed. This tab should close automatically once complete.',
+    'session_refreshing' => 'Sessie verversen...',
+    'session_refreshing_desc' => 'Je inlogsessie wordt ververst. Dit tabblad zal automatisch sluiten wanneer dit voltooid is.',
 
     // Multi-factor Authentication
     'mfa_setup' => 'Meervoudige verificatie instellen',

@@ -175,7 +175,6 @@ Route::middleware('auth')->group(function () {
     // AJAX routes
     Route::put('/ajax/page/{id}/save-draft', [EntityControllers\PageController::class, 'saveDraft']);
     Route::get('/ajax/page/{id}', [EntityControllers\PageController::class, 'getPageAjax']);
-    Route::delete('/ajax/page/{id}', [EntityControllers\PageController::class, 'ajaxDestroy']);
 
     // Tag routes
     Route::get('/tags', [ActivityControllers\TagController::class, 'index']);
@@ -195,7 +194,7 @@ Route::middleware('auth')->group(function () {
     // Search
     Route::get('/search', [SearchController::class, 'search']);
     Route::get('/search/book/{bookId}', [SearchController::class, 'searchBook']);
-    Route::get('/search/chapter/{bookId}', [SearchController::class, 'searchChapter']);
+    Route::get('/search/chapter/{chapterId}', [SearchController::class, 'searchChapter']);
     Route::get('/search/entity/siblings', [SearchController::class, 'searchSiblings']);
     Route::get('/search/entity-selector', [SearchController::class, 'searchForSelector']);
     Route::get('/search/entity-selector-templates', [SearchController::class, 'templatesForSelector']);

@@ -18,9 +18,6 @@ class LdapSessionGuard extends ExternalBaseSessionGuard
 {
     protected LdapService $ldapService;
 
-    /**
-     * LdapSessionGuard constructor.
-     */
     public function __construct(
         $name,
         UserProvider $provider,
@@ -40,6 +37,10 @@ class LdapSessionGuard extends ExternalBaseSessionGuard
     public function validate(array $credentials = []): bool
     {
         $userDetails = $this->ldapService->getUserDetails($credentials['username']);
+
+        if (trim($userDetails['uid'] ?? '') === '') {
+            return false;
+        }
 
         if (isset($userDetails['uid'])) {
             $this->lastAttempted = $this->provider->retrieveByCredentials([
@@ -63,6 +64,10 @@ class LdapSessionGuard extends ExternalBaseSessionGuard
     {
         $username = $credentials['username'];
         $userDetails = $this->ldapService->getUserDetails($username);
+
+        if (trim($userDetails['uid'] ?? '') === '') {
+            return false;
+        }
 
         $user = null;
         if (isset($userDetails['uid'])) {
@@ -115,6 +120,10 @@ class LdapSessionGuard extends ExternalBaseSessionGuard
 
         if (empty($email)) {
             throw new LoginAttemptEmailNeededException();
+        }
+
+        if (trim($ldapUserDetails['uid'] ?? '') === '') {
+            throw new LoginAttemptException('Empty or non-existing user id for user on LDAP login.');
         }
 
         $details = [

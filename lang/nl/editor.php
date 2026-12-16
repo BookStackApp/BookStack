@@ -163,8 +163,8 @@ return [
     'toggle_label' => 'Schakel label aan/uit',
 
     // About view
-    'about' => 'Editor information & shortcuts',
-    'about_title' => 'Editor Information & Shortcuts',
+    'about' => 'Bewerker informatie & snelkoppelingen',
+    'about_title' => 'Bewerker informatie & Snelkoppelingen',
     'editor_license' => 'Bewerker Licentie & Copyright',
     'editor_lexical_license' => 'Deze editor is gemaakt als een fork van :lexicalLink welke is verstrekt onder de MIT-licentie.',
     'editor_lexical_license_link' => 'Volledige licentieinformatie kan hier gevonden worden.',

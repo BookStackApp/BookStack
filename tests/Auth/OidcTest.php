@@ -492,6 +492,32 @@ class OidcTest extends TestCase
         $this->assertEquals('benni202', user()->external_auth_id);
     }
 
+    public function test_auth_does_not_accept_blank_external_id()
+    {
+        config()->set([
+            'oidc.external_id_claim' => 'super_awesome_id',
+        ]);
+
+        $userinfoResp = new Response(200, [
+            'Content-Type'  => 'application/json',
+        ], json_encode([
+            'email'            => 'benny@example.com',
+            'sub'              => 'benny1010101',
+            'super_awesome_id' => '',
+        ]));
+
+        $resp = $this->runLogin([
+            'email'            => 'benny@example.com',
+            'sub'              => 'benny1010101',
+            'super_awesome_id' => '',
+        ], [$userinfoResp]);
+
+        $this->assertFalse($this->isAuthenticated());
+        $resp->assertRedirect('/login');
+
+        $this->followRedirects($resp)->assertSeeText('The ID value from the external authentication system, for this user, is empty');
+    }
+
     public function test_auth_uses_multiple_display_name_claims_if_configured()
     {
         config()->set(['oidc.display_name_claims' => 'first_name|last_name']);

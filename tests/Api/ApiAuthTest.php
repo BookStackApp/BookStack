@@ -2,10 +2,13 @@
 
 namespace Tests\Api;
 
+use BookStack\Api\ApiToken;
 use BookStack\Permissions\Models\RolePermission;
+use BookStack\Permissions\Permission;
 use BookStack\Users\Models\Role;
 use BookStack\Users\Models\User;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class ApiAuthTest extends TestCase
@@ -111,6 +114,25 @@ class ApiAuthTest extends TestCase
         // Test API access when public
         setting()->put('app-public', true);
         $resp = $this->get($this->endpoint);
+        $resp->assertStatus(200);
+    }
+
+    public function test_access_prevented_for_guest_users_using_api_tokens_while_public_access_disabled()
+    {
+        $guest = $this->users->guest();
+        $this->permissions->grantUserRolePermissions($guest, [Permission::AccessApi]);
+        /** @var ApiToken $apiToken */
+        $apiToken = ApiToken::factory()->create([
+            'user_id' => $guest->id,
+            'secret' => Hash::make('token_secret'),
+        ]);
+
+        $resp = $this->getJson('/api/books', ['Authorization' => "Token {$apiToken->token_id}:token_secret"]);
+        $resp->assertStatus(403);
+
+
+        $this->permissions->makeAppPublic();
+        $resp = $this->getJson('/api/books', ['Authorization' => "Token {$apiToken->token_id}:token_secret"]);
         $resp->assertStatus(200);
     }
 

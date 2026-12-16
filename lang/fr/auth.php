@@ -85,8 +85,8 @@ return [
     'user_invite_success_login' => 'Mot de passe défini, vous devriez maintenant pouvoir vous connecter en utilisant votre mot de passe défini pour accéder à :appName!',
 
     // Session
-    'session_refreshing' => 'Refreshing session...',
-    'session_refreshing_desc' => 'Your login session is being refreshed. This tab should close automatically once complete.',
+    'session_refreshing' => 'Actualisation de la connexion en cours…',
+    'session_refreshing_desc' => 'Votre connexion est en cours d\'actualisation. Cet onglet se fermera automatiquement une fois l\'opération terminée.',
 
     // Multi-factor Authentication
     'mfa_setup' => 'Authentification multi-facteurs',

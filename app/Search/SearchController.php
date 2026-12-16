@@ -47,10 +47,10 @@ class SearchController extends Controller
     /**
      * Searches all entities within a book.
      */
-    public function searchBook(Request $request, int $bookId)
+    public function searchBook(Request $request, string $bookId)
     {
         $term = $request->input('term', '');
-        $results = $this->searchRunner->searchBook($bookId, SearchOptions::fromString($term));
+        $results = $this->searchRunner->searchBook(intval($bookId), SearchOptions::fromString($term));
 
         return view('entities.list', ['entities' => $results['results']]);
     }
@@ -58,10 +58,10 @@ class SearchController extends Controller
     /**
      * Searches all entities within a chapter.
      */
-    public function searchChapter(Request $request, int $chapterId)
+    public function searchChapter(Request $request, string $chapterId)
     {
         $term = $request->input('term', '');
-        $results = $this->searchRunner->searchChapter($chapterId, SearchOptions::fromString($term));
+        $results = $this->searchRunner->searchChapter(intval($chapterId), SearchOptions::fromString($term));
 
         return view('entities.list', ['entities' => $results['results']]);
     }

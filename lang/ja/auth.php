@@ -85,8 +85,8 @@ return [
     'user_invite_success_login' => 'パスワードが設定されました。設定したパスワードで:appNameにログインできるようになりました！',
 
     // Session
-    'session_refreshing' => 'Refreshing session...',
-    'session_refreshing_desc' => 'Your login session is being refreshed. This tab should close automatically once complete.',
+    'session_refreshing' => 'セッションを更新しています…',
+    'session_refreshing_desc' => 'ログインセッションが更新されています。完了するとこのタブは自動的に閉じられます。',
 
     // Multi-factor Authentication
     'mfa_setup' => '多要素認証を設定',

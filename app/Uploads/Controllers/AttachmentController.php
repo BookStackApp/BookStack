@@ -61,13 +61,13 @@ class AttachmentController extends Controller
      * @throws ValidationException
      * @throws NotFoundException
      */
-    public function uploadUpdate(Request $request, $attachmentId)
+    public function uploadUpdate(Request $request, string $id)
     {
         $this->validate($request, [
             'file' => array_merge(['required'], $this->attachmentService->getFileValidationRules()),
         ]);
 
-        $attachment = $this->attachmentService->getVisibleAttachmentOrFail($attachmentId);
+        $attachment = $this->attachmentService->getVisibleAttachmentOrFail(intval($id));
         $this->checkOwnablePermission(Permission::PageUpdate, $attachment->page);
         $this->checkOwnablePermission(Permission::AttachmentUpdate, $attachment);
 
@@ -87,9 +87,9 @@ class AttachmentController extends Controller
      *
      * @throws NotFoundException
      */
-    public function getUpdateForm(string $attachmentId)
+    public function getUpdateForm(string $id)
     {
-        $attachment = $this->attachmentService->getVisibleAttachmentOrFail($attachmentId);
+        $attachment = $this->attachmentService->getVisibleAttachmentOrFail(intval($id));
 
         $this->checkOwnablePermission(Permission::PageUpdate, $attachment->page);
         $this->checkOwnablePermission(Permission::AttachmentUpdate, $attachment);
@@ -104,9 +104,9 @@ class AttachmentController extends Controller
      *
      * @throws NotFoundException
      */
-    public function update(Request $request, string $attachmentId)
+    public function update(Request $request, string $id)
     {
-        $attachment = $this->attachmentService->getVisibleAttachmentOrFail($attachmentId);
+        $attachment = $this->attachmentService->getVisibleAttachmentOrFail(intval($id));
         $this->checkOwnablePermission(Permission::PageUpdate, $attachment->page);
         $this->checkOwnablePermission(Permission::AttachmentUpdate, $attachment);
 
@@ -171,9 +171,9 @@ class AttachmentController extends Controller
      *
      * @throws NotFoundException
      */
-    public function listForPage(int $pageId)
+    public function listForPage(string $pageId)
     {
-        $page = $this->pageQueries->findVisibleByIdOrFail($pageId);
+        $page = $this->pageQueries->findVisibleByIdOrFail(intval($pageId));
 
         return view('attachments.manager-list', [
             'attachments' => $page->attachments->all(),
@@ -186,17 +186,17 @@ class AttachmentController extends Controller
      * @throws ValidationException
      * @throws NotFoundException
      */
-    public function sortForPage(Request $request, int $pageId)
+    public function sortForPage(Request $request, string $pageId)
     {
         $this->validate($request, [
             'order' => ['required', 'array'],
         ]);
 
-        $page = $this->pageQueries->findVisibleByIdOrFail($pageId);
+        $page = $this->pageQueries->findVisibleByIdOrFail(intval($pageId));
         $this->checkOwnablePermission(Permission::PageUpdate, $page);
 
         $attachmentOrder = $request->input('order');
-        $this->attachmentService->updateFileOrderWithinPage($attachmentOrder, $pageId);
+        $this->attachmentService->updateFileOrderWithinPage($attachmentOrder, intval($pageId));
 
         return response()->json(['message' => trans('entities.attachments_order_updated')]);
     }
@@ -207,9 +207,9 @@ class AttachmentController extends Controller
      * @throws FileNotFoundException
      * @throws NotFoundException
      */
-    public function get(Request $request, string $attachmentId)
+    public function get(Request $request, string $id)
     {
-        $attachment = $this->attachmentService->getVisibleAttachmentOrFail($attachmentId);
+        $attachment = $this->attachmentService->getVisibleAttachmentOrFail(intval($id));
 
         if ($attachment->external) {
             $url = (new UrlFilter($attachment->path))->clean();
@@ -232,9 +232,9 @@ class AttachmentController extends Controller
      *
      * @throws Exception
      */
-    public function delete(string $attachmentId)
+    public function delete(string $id)
     {
-        $attachment = $this->attachmentService->getVisibleAttachmentOrFail($attachmentId);
+        $attachment = $this->attachmentService->getVisibleAttachmentOrFail(intval($id));
         $this->checkOwnablePermission(Permission::AttachmentDelete, $attachment);
         $this->checkOwnablePermission(Permission::PageUpdate, $attachment->page);
 

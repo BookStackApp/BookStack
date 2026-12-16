@@ -5,8 +5,9 @@ namespace BookStack\Http\Middleware;
 use BookStack\Util\CspService;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
-class ApplyCspRules
+class ApplySecurityHeaders
 {
     public function __construct(
         protected CspService $cspService
@@ -25,8 +26,10 @@ class ApplyCspRules
 
         $response = $next($request);
 
+        /** @var Response $response */
         $cspHeader = $this->cspService->getCspHeader();
         $response->headers->set('Content-Security-Policy', $cspHeader, false);
+        $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin', false);
 
         return $response;
     }

@@ -135,6 +135,10 @@ class ApiTokenGuard implements Guard
         if (!$token->user->can(Permission::AccessApi)) {
             throw new ApiAuthException(trans('errors.api_user_no_api_permission'), 403);
         }
+
+        if (!$token->user->hasAppAccess()) {
+            throw new ApiAuthException(trans('errors.api_user_guest_no_access'), 403);
+        }
     }
 
     /**
