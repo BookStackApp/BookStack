@@ -42,6 +42,9 @@
         "xemlock/htmlpurifier-html5": "^0.1.12"
     },
     "require-dev": {
+        "ext-openssl": "*",
+        "ext-zlib": "*",
+        "ext-ldap": "*",
         "fakerphp/faker": "^1.21",
         "itsgoingd/clockwork": "^5.1",
         "mockery/mockery": "^1.5",

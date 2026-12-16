@@ -206,6 +206,9 @@ class OidcService
         }
 
         $userDetails = $this->getUserDetailsFromToken($idToken, $accessToken, $settings);
+        if (trim($userDetails->externalId ?? '') === '') {
+            throw new OidcException(trans('errors.oidc_no_id'));
+        }
         if (empty($userDetails->email)) {
             throw new OidcException(trans('errors.oidc_no_email_address'));
         }

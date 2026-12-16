@@ -171,6 +171,14 @@ class LdapService
             return false;
         }
 
+        if (trim($ldapUserDetails['dn'] ?? '') === '') {
+            return false;
+        }
+
+        if (trim($ldapUserDetails['uid'] ?? '') === '') {
+            return false;
+        }
+
         $ldapConnection = $this->getConnection();
 
         try {

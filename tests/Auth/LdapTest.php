@@ -240,6 +240,26 @@ class LdapTest extends TestCase
         $this->assertEquals('cooluser456', user()->external_auth_id);
     }
 
+    public function test_empty_id_when_using_custom_id_attribute_results_in_error()
+    {
+        config()->set(['services.ldap.id_attribute' => 'my_custom_id']);
+
+        $this->commonLdapMocks(1, 1, 1, 1, 1);
+        $ldapDn = 'cn=test-user,dc=test' . config('services.ldap.base_dn');
+        $this->mockLdap->shouldReceive('searchAndGetEntries')->times(1)
+            ->with($this->connection, config('services.ldap.base_dn'), \Mockery::type('string'), \Mockery::type('array'))
+            ->andReturn(['count' => 1, 0 => [
+                'cn'           => [$this->mockUser->name],
+                'dn'           => $ldapDn,
+                'my_custom_id' => [''],
+                'mail'         => [$this->mockUser->email],
+            ]]);
+
+        $resp = $this->mockUserLogin();
+        $resp->assertRedirect('/login');
+        $this->assertFalse($this->isAuthenticated());
+    }
+
     public function test_user_filter_default_placeholder_format()
     {
         config()->set('services.ldap.user_filter', '(&(uid={user}))');

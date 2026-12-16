@@ -57,6 +57,11 @@ class UserRepo
      */
     public function getByExternalAuthId(string $externalId): User|null
     {
+        // Ensure no match against empty
+        if (trim($externalId) === '') {
+            return null;
+        }
+
         // We only really expect at most one user from the search, but as an extra layer of defence against database
         // normalisation we search possible matches exactly against the value.
         $users = User::query()->where('external_auth_id', '=', $externalId)->get();

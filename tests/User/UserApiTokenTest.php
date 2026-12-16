@@ -4,6 +4,7 @@ namespace Tests\User;
 
 use BookStack\Activity\ActivityType;
 use BookStack\Api\ApiToken;
+use BookStack\Permissions\Permission;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -119,6 +120,23 @@ class UserApiTokenTest extends TestCase
         $resp->assertDontSeeText('Client Secret');
     }
 
+    public function test_guest_user_cannot_create()
+    {
+        $this->permissions->makeAppPublic();
+        $guestUser = $this->users->guest();
+        $this->permissions->grantUserRolePermissions($guestUser, [Permission::AccessApi]);
+
+        $resp = $this->post("/api-tokens/{$guestUser->id}/create", ['name' => 'Guest Token', 'expires_at' => '']);
+        $resp->assertRedirect();
+
+        $this->assertDatabaseMissing('api_tokens', [
+            'user_id' => $guestUser->id,
+        ]);
+        $this->assertDatabaseMissing('api_tokens', [
+            'name' => 'Guest Token',
+        ]);
+    }
+
     public function test_token_update()
     {
         $editor = $this->users->editor();
@@ -192,6 +210,19 @@ class UserApiTokenTest extends TestCase
         $resp = $this->actingAs($editor)->delete("/api-tokens/{$viewer->id}/{$token->id}");
         $resp->assertRedirect($viewer->getEditUrl('#api_tokens'));
         $this->assertDatabaseMissing('api_tokens', ['id' => $token->id]);
+    }
+
+    public function test_guest_user_cannot_delete()
+    {
+        $this->permissions->makeAppPublic();
+        $guestUser = $this->users->guest();
+        $this->permissions->grantUserRolePermissions($guestUser, [Permission::AccessApi]);
+        $token = ApiToken::factory()->create(['user_id' => $guestUser->id]);
+
+        $resp = $this->delete("/api-tokens/{$guestUser->id}/{$token->id}");
+
+        $this->assertDatabaseHas('api_tokens', ['id' => $token->id]);
+        $this->assertPermissionError($resp);
     }
 
     public function test_return_routes_change_depending_on_entry_context()

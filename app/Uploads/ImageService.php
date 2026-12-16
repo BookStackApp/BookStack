@@ -50,18 +50,20 @@ class ImageService
 
     /**
      * Save a new image from a uri-encoded base64 string of data.
+     * If coming from user input, ensure that the URI content has been validated
+     * (via an actual sniff of data) before getting to this point.
+     * This assumes as trusted URI.
      *
      * @throws ImageUploadException
      */
     public function saveNewFromBase64Uri(string $base64Uri, string $name, string $type, int $uploadedTo = 0): Image
     {
-        $splitData = explode(';base64,', $base64Uri);
-        if (count($splitData) < 2) {
+        $dataUri = new DataUri($base64Uri);
+        if (!$dataUri->isValidAndNonEmpty()) {
             throw new ImageUploadException('Invalid base64 image data provided');
         }
-        $data = base64_decode($splitData[1]);
 
-        return $this->saveNew($name, $data, $type, $uploadedTo);
+        return $this->saveNew($name, $dataUri->getData(), $type, $uploadedTo);
     }
 
     /**

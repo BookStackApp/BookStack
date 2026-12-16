@@ -4,7 +4,9 @@ namespace Tests\Entity;
 
 use BookStack\Entities\Models\Book;
 use BookStack\Entities\Models\Bookshelf;
+use BookStack\Permissions\Permission;
 use BookStack\Uploads\Image;
+use BookStack\Users\Models\Role;
 use BookStack\Users\Models\User;
 use Illuminate\Support\Str;
 use Tests\TestCase;
@@ -370,6 +372,36 @@ class BookShelfTest extends TestCase
         $shelf = $this->entities->shelf();
         $resp = $this->asAdmin()->get($shelf->getUrl('/permissions'));
         $resp->assertSeeText('Permissions on shelves do not automatically cascade to contained books.');
+    }
+
+    public function test_shelf_copy_permissions_only_applies_to_visible_books()
+    {
+        $editor = $this->users->editor();
+        $shelf = $this->entities->shelfHasBooks();
+        $book = $shelf->books()->firstOrFail();
+        $otherBook = Book::query()->where('id', '!=', $book->id)->firstOrFail();
+        $otherBook->shelves()->attach([$shelf->id]);
+        $adminRole = $this->users->admin()->roles()->first();
+        $this->permissions->grantUserRolePermissions($editor, [Permission::RestrictionsManageAll]);
+
+        $this->permissions->setEntityPermissions($shelf, ['view', 'update'], [$adminRole], true);
+        $this->permissions->setEntityPermissions($otherBook, [], [$editor->roles()->firstOrFail()]);
+
+        $resp = $this->actingAs($editor)->post($shelf->getUrl('/copy-permissions'));
+        $resp->assertRedirect($shelf->getUrl());
+
+        $this->assertDatabaseHas('entity_permissions', [
+            'entity_type' => 'book',
+            'entity_id' => $book->id,
+            'role_id' => $adminRole->id,
+            'view' => true, 'update' => true, 'create' => false, 'delete' => false,
+        ]);
+        $this->assertDatabaseMissing('entity_permissions', [
+            'entity_type' => 'book',
+            'entity_id' => $otherBook->id,
+            'role_id' => $adminRole->id,
+            'view' => true, 'update' => true, 'create' => false, 'delete' => false,
+        ]);
     }
 
     public function test_bookshelves_show_in_breadcrumbs_if_in_context()

@@ -132,6 +132,10 @@ export class PageEditor extends Component {
 
         // Change editor controls
         onSelect(this.changeEditorButtons, this.changeEditor.bind(this));
+
+        // Session management
+        const sessionChannel = new BroadcastChannel("bookstack-session-refresh");
+        sessionChannel.addEventListener('message', this.refreshSession.bind(this));
     }
 
     setInitialFocus() {
@@ -286,31 +290,33 @@ export class PageEditor extends Component {
             return;
         }
 
-        const loginWindow = window.open(window.baseUrl('/session/refresh'));
+        window.open(window.baseUrl('/session/refresh'));
+    }
 
-        window.addEventListener('message', e => {
-            if (e.origin !== window.location.origin || e.source !== loginWindow) {
-                return;
+    protected refreshSession(e: MessageEvent) {
+        if (e.origin !== window.location.origin) {
+            return;
+        }
+
+        if (e.data.csrf_token) {
+            const token = e.data.csrf_token;
+            const tokenFields = document.querySelectorAll('input[name="_token"]');
+            for (const tokenField of tokenFields) {
+                (tokenField as HTMLInputElement).value = token;
+            }
+            const metaToken = document.querySelector('meta[name="token"]');
+            if (metaToken) {
+                metaToken.setAttribute('content', token);
             }
 
-            if (e.data.csrf_token) {
-                const token = e.data.csrf_token;
-                const tokenFields = document.querySelectorAll('input[name="_token"]');
-                for (const tokenField of tokenFields) {
-                    (tokenField as HTMLInputElement).value = token;
-                }
-                const metaToken = document.querySelector('meta[name="token"]');
-                if (metaToken) {
-                    metaToken.setAttribute('content', token);
-                }
+            window.$events.success(this.loginSessionRefreshedText);
 
-                window.$events.success(this.loginSessionRefreshedText);
-                loginWindow?.close();
+            this.autoSave.pendingSessionRefresh = false;
 
-                this.autoSave.pendingSessionRefresh = false;
+            if (this.draftsEnabled) {
                 this.saveDraft();
             }
-        });
+        }
     }
 
     updateChangelogDisplay() {
