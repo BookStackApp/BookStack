@@ -31,7 +31,7 @@ return [
     'update' => 'Oppdater',
     'edit' => 'Rediger',
     'archive' => 'Arkiver',
-    'unarchive' => 'Av-arkiver',
+    'unarchive' => 'Opphev arkivering',
     'sort' => 'Sortér',
     'move' => 'Flytt',
     'copy' => 'Kopier',
@@ -46,8 +46,8 @@ return [
     'configure' => 'Konfigurer',
     'manage' => 'Administrer',
     'fullscreen' => 'Fullskjerm',
-    'favourite' => 'Favoriser',
-    'unfavourite' => 'Avfavoriser',
+    'favourite' => 'Merk som favoritt',
+    'unfavourite' => 'Fjern som favoritt',
     'next' => 'Neste',
     'previous' => 'Forrige',
     'filter_active' => 'Aktivt filter:',
@@ -67,9 +67,9 @@ return [
     'sort_updated_at' => 'Dato oppdatert',
 
     // Misc
-    'deleted_user' => 'Slett bruker',
+    'deleted_user' => 'Slettet bruker',
     'no_activity' => 'Ingen aktivitet å vise',
-    'no_items' => 'Ingen ting å vise',
+    'no_items' => 'Ingenting å vise',
     'back_to_top' => 'Hopp til toppen',
     'skip_to_main_content' => 'Gå til hovedinnhold',
     'toggle_details' => 'Vis/skjul detaljer',
@@ -84,15 +84,15 @@ return [
     'status_inactive' => 'Inaktiv',
     'never' => 'Aldri',
     'none' => 'Ingen',
-    'move_left' => 'Move Left',
-    'move_right' => 'Move Right',
+    'move_left' => 'Flytt til venstre',
+    'move_right' => 'Flytt til høyre',
 
     // Header
     'homepage' => 'Hjemmeside',
     'header_menu_expand' => 'Utvid toppmeny',
     'profile_menu' => 'Profilmeny',
     'view_profile' => 'Vis profil',
-    'edit_profile' => 'Endre Profile',
+    'edit_profile' => 'Endre profil',
     'dark_mode' => 'Kveldsmodus',
     'light_mode' => 'Dagmodus',
     'global_search' => 'Globalt søk',
@@ -113,5 +113,5 @@ return [
     'terms_of_service' => 'Bruksvilkår',
 
     // OpenSearch
-    'opensearch_description' => 'Søk :appName',
+    'opensearch_description' => 'Søk i :appName',
 ];
