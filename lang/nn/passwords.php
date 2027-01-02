@@ -6,10 +6,10 @@
  */
 return [
 
-    'password' => 'Passord må inneholde minst åtte tegn og samsvarer med bekreftelsen.',
-    'user' => "Vi finner ikke en bruker med den e-postadressen.",
-    'token' => 'Passordet for tilbakestilling av passord er ugyldig for denne e-postadressen.',
-    'sent' => 'Vi har sendt e-postadressen til tilbakestilling av passordet ditt!',
-    'reset' => 'Passordet ditt har blitt tilbakestilt!',
+    'password' => 'Passordet må innehalde minst åtte teikn og samsvare med stadfestinga.',
+    'user' => "Me finn ingen brukar med den e-postadressa.",
+    'token' => 'Tokenet for tilbakestilling av passord er ugyldig for denne e-postadressa.',
+    'sent' => 'Me har sendt ei lenkje for tilbakestilling av passordet ditt på e-post!',
+    'reset' => 'Passordet ditt er tilbakestilt!',
 
 ];

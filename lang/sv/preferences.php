@@ -5,10 +5,10 @@
  */
 
 return [
-    'my_account' => 'Mitt Konto',
+    'my_account' => 'Mitt konto',
 
     'shortcuts' => 'Genvägar',
-    'shortcuts_interface' => 'Inställningar för UI-genvägar',
+    'shortcuts_interface' => 'Inställningar för gränssnittets kortkommandon',
     'shortcuts_toggle_desc' => 'Här kan du aktivera eller inaktivera tangentbordsgenvägar för systemgränssnittet, som används för navigering och åtgärder.',
     'shortcuts_customize_desc' => 'Du kan anpassa varje genväg nedan. Tryck bara på önskad tangentkombination efter att ha valt inmatningsfältet för en genväg.',
     'shortcuts_toggle_label' => 'Tangentbordsgenvägar aktiverade',

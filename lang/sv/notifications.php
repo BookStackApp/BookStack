@@ -16,7 +16,7 @@ return [
 
     'detail_page_name' => 'Sidonamn:',
     'detail_page_path' => 'Sidosökväg:',
-    'detail_commenter' => 'Kommentars-skapare:',
+    'detail_commenter' => 'Kommentator:',
     'detail_comment' => 'Kommentar:',
     'detail_created_by' => 'Skapad av:',
     'detail_updated_by' => 'Uppdaterad av:',

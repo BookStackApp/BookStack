@@ -20,7 +20,7 @@ return [
     'description' => 'Skildring',
     'role' => 'Rolle',
     'cover_image' => 'Framside',
-    'cover_image_description' => 'This image should be approximately 440x250px although it will be flexibly scaled & cropped to fit the user interface in different scenarios as required, so actual dimensions for display will differ.',
+    'cover_image_description' => 'Biletet bør vere om lag 440x250 px, men blir skalert og skore til etter behov i brukargrensesnittet, så den faktiske visingsstorleiken kan avvike.',
 
     // Actions
     'actions' => 'Handlingar',
@@ -30,8 +30,8 @@ return [
     'create' => 'Opprett',
     'update' => 'Oppdater',
     'edit' => 'Rediger',
-    'archive' => 'Archive',
-    'unarchive' => 'Un-Archive',
+    'archive' => 'Arkiver',
+    'unarchive' => 'Opphev arkivering',
     'sort' => 'Sortér',
     'move' => 'Flytt',
     'copy' => 'Kopier',
@@ -67,7 +67,7 @@ return [
     'sort_updated_at' => 'Dato oppdatert',
 
     // Misc
-    'deleted_user' => 'Slett brukar',
+    'deleted_user' => 'Sletta brukar',
     'no_activity' => 'Ingen aktivitet å vise',
     'no_items' => 'Ingenting å vise',
     'back_to_top' => 'Tilbake til toppen',
@@ -84,8 +84,8 @@ return [
     'status_inactive' => 'Inaktiv',
     'never' => 'Aldri',
     'none' => 'Ingen',
-    'move_left' => 'Move Left',
-    'move_right' => 'Move Right',
+    'move_left' => 'Flytt til venstre',
+    'move_right' => 'Flytt til høgre',
 
     // Header
     'homepage' => 'Heimeside',
@@ -113,5 +113,5 @@ return [
     'terms_of_service' => 'Bruksvilkår',
 
     // OpenSearch
-    'opensearch_description' => 'Search :appName',
+    'opensearch_description' => 'Søk i :appName',
 ];

@@ -85,8 +85,8 @@ return [
     'user_invite_success_login' => 'Senha definida, agora você pode fazer login usando sua senha para acessar :appName!',
 
     // Session
-    'session_refreshing' => 'Refreshing session...',
-    'session_refreshing_desc' => 'Your login session is being refreshed. This tab should close automatically once complete.',
+    'session_refreshing' => 'Atualizando sessão...',
+    'session_refreshing_desc' => 'Sua sessão está sendo atualizada. Essa aba será fechada automaticamente após concluída.',
 
     // Multi-factor Authentication
     'mfa_setup' => 'Configurar autenticação multi-fator',

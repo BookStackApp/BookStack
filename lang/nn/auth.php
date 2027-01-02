@@ -6,9 +6,9 @@
  */
 return [
 
-    'failed' => 'Desse detaljane samsvarar ikkje med det me har på bok.',
+    'failed' => 'Desse opplysingane samsvarar ikkje med det me har registrert.',
     'throttle' => 'For mange forsøk, prøv på nytt om :seconds sekunder.',
-    'mfa_throttle' => 'Too many multi-factor verification attempts. Please try again in :seconds seconds.',
+    'mfa_throttle' => 'For mange forsøk på fleirfaktorstadfesting. Prøv igjen om :seconds sekund.',
 
     // Login & Register
     'sign_up' => 'Registrer deg',
@@ -21,9 +21,9 @@ return [
     'username' => 'Brukarnamn',
     'email' => 'E-post',
     'password' => 'Passord',
-    'password_new' => 'New Password',
-    'password_new_confirm' => 'Confirm New Password',
-    'password_current' => 'Confirm Current Password',
+    'password_new' => 'Nytt passord',
+    'password_new_confirm' => 'Stadfest nytt passord',
+    'password_current' => 'Stadfest noverande passord',
     'password_confirm' => 'Stadfest passord',
     'password_hint' => 'Må vere minst 8 teikn',
     'forgot_password' => 'Gløymt passord?',
@@ -51,10 +51,10 @@ return [
     'reset_password' => 'Nullstill passord',
     'reset_password_send_instructions' => 'Oppgi e-posten kobla til kontoen din, så sender me ein e-post der du kan nullstille passordet.',
     'reset_password_send_button' => 'Send nullstillingslenke',
-    'reset_password_sent' => 'Ei nullstillingslenke vart sendt til :email om den eksisterer i systemet.',
+    'reset_password_sent' => 'Ei nullstillingslenke vart sendt til :email viss adressa finst i systemet.',
     'reset_password_success' => 'Passordet vart nullstilt.',
     'email_reset_subject' => 'Nullstill ditt :appName passord',
-    'email_reset_text' => 'Du mottar denne e-posten fordi det er blitt bedt om ei nullstilling av passord for denne kontoen.',
+    'email_reset_text' => 'Du får denne e-posten fordi me har fått ei førespurnad om å nullstille passordet for kontoen din.',
     'email_reset_not_requested' => 'Om det ikkje var deg, så treng du ikkje gjere noko.',
 
     // Email Confirmation
@@ -69,24 +69,24 @@ return [
     'email_confirm_thanks_desc' => 'Vent litt medan me verifiserer. Om du ikkje vert sendt vidare i løpet av tre sekunder, kan du klikke på "Fortsett" under.',
 
     'email_not_confirmed' => 'E-posten er ikkje stadfesta',
-    'email_not_confirmed_text' => 'E-postadressa er ennå ikkje stadfesta.',
+    'email_not_confirmed_text' => 'E-postadressa er enno ikkje stadfesta.',
     'email_not_confirmed_click_link' => 'Trykk på lenka i e-posten du fekk då du registrerte deg.',
-    'email_not_confirmed_resend' => 'Finner du den ikkje i innboks eller useriøs e-post? Trykk på knappen under for å få ny.',
+    'email_not_confirmed_resend' => 'Finn du han ikkje i innboksen eller søppelposten? Trykk på knappen under for å få ein ny.',
     'email_not_confirmed_resend_button' => 'Send stadfesting på e-post på nytt',
 
     // User Invite
     'user_invite_email_subject' => 'Du har blitt invitert til :appName!',
-    'user_invite_email_greeting' => 'Ein konto har blitt oppretta for deg på :appName.',
+    'user_invite_email_greeting' => 'Ein konto er oppretta for deg på :appName.',
     'user_invite_email_text' => 'Trykk på knappen under for å opprette eit sikkert passord:',
     'user_invite_email_action' => 'Skriv inn passord',
     'user_invite_page_welcome' => 'Velkommen til :appName!',
     'user_invite_page_text' => 'For å fullføre prosessen må du oppgi eit passord som sikrar din konto på :appName for neste besøk.',
     'user_invite_page_confirm_button' => 'Stadfest passord',
-    'user_invite_success_login' => 'Passordet vart lagra, du skal nå kunne logge inn med ditt nye passord for å få tilgang til :appName!',
+    'user_invite_success_login' => 'Passordet vart lagra. Du skal no kunne logge inn med det nye passordet ditt for å få tilgang til :appName!',
 
     // Session
-    'session_refreshing' => 'Refreshing session...',
-    'session_refreshing_desc' => 'Your login session is being refreshed. This tab should close automatically once complete.',
+    'session_refreshing' => 'Oppdaterer økta ...',
+    'session_refreshing_desc' => 'Innloggingsøkta di blir oppdatert. Denne fana skal lukkast av seg sjølv når det er ferdig.',
 
     // Multi-factor Authentication
     'mfa_setup' => 'Konfigurer fleirfaktor-autentisering',
@@ -99,7 +99,7 @@ return [
     'mfa_option_totp_title' => 'Mobilapplikasjon',
     'mfa_option_totp_desc' => 'For å bruka fleirfaktorautentisering treng du ein mobilapplikasjon som støttar TOTP-teknologien, slik som Google Authenticator, Authy eller Microsoft Authenticator.',
     'mfa_option_backup_codes_title' => 'Tryggleikskodar',
-    'mfa_option_backup_codes_desc' => 'Genererer et sett med engangs sikkerhetskoder som du skal logge inn for å bekrefte identiteten din. Sørg for å lagre disse på et sikkert og sikkert sted.',
+    'mfa_option_backup_codes_desc' => 'Genererer eit sett med sikkerheitskodar for eingongsbruk som du skriv inn ved innlogging for å stadfeste identiteten din. Sørg for å lagre desse på ein trygg stad.',
     'mfa_gen_confirm_and_enable' => 'Stadfest og aktiver',
     'mfa_gen_backup_codes_title' => 'Konfigurasjon av tryggleikskodar',
     'mfa_gen_backup_codes_desc' => 'Lagre lista under med kodar på ein trygg stad. Når du skal ha tilgang til systemet kan du bruka ein av desse som ein faktor under innlogging.',
@@ -109,12 +109,12 @@ return [
     'mfa_gen_totp_desc' => 'For å bruka fleirfaktorautentisering treng du ein mobilapplikasjon som støttar TOTP-teknologien, slik som Google Authenticator, Authy eller Microsoft Authenticator.',
     'mfa_gen_totp_scan' => 'Scan QR-koden nedanfor med vald TOTP-applikasjon for å starta.',
     'mfa_gen_totp_verify_setup' => 'Stadfest oppsett',
-    'mfa_gen_totp_verify_setup_desc' => 'Stadfest at oppsettet fungerer ved å skrive inn koden fra TOTP-applikasjonen i boksen nedanfor:',
+    'mfa_gen_totp_verify_setup_desc' => 'Stadfest at oppsettet fungerer ved å skrive inn koden frå TOTP-applikasjonen i boksen nedanfor:',
     'mfa_gen_totp_provide_code_here' => 'Skriv inn den genererte koden her',
     'mfa_verify_access' => 'Stadfest tilgang',
     'mfa_verify_access_desc' => 'Brukarkontoen din krev at du stadfestar identiteten din med ein ekstra autentiseringsfaktor før du får tilgang. Stadfest identiteten med ein av dine konfigurerte metodar for å halda fram.',
     'mfa_verify_no_methods' => 'Ingen metodar er konfigurert',
-    'mfa_verify_no_methods_desc' => 'Ingen fleirfaktorautentiseringsmetoder er satt opp for din konto. Du må setje opp minst ein metode for å få tilgang.',
+    'mfa_verify_no_methods_desc' => 'Ingen metodar for fleirfaktorautentisering er sette opp for kontoen din. Du må setje opp minst ein metode for å få tilgang.',
     'mfa_verify_use_totp' => 'Stadfest med mobilapplikasjon',
     'mfa_verify_use_backup_codes' => 'Stadfest med tryggleikskode',
     'mfa_verify_backup_code' => 'Tryggleikskode',

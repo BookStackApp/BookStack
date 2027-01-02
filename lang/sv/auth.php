@@ -31,8 +31,8 @@ return [
     'ldap_email_hint' => 'Vänligen ange en e-postadress att använda till kontot.',
     'create_account' => 'Skapa konto',
     'already_have_account' => 'Har du redan ett konto?',
-    'dont_have_account' => 'Har du ingen användare?',
-    'social_login' => 'Logga in genom socialt medie',
+    'dont_have_account' => 'Har du inget konto?',
+    'social_login' => 'Inloggning via sociala medier',
     'social_registration' => 'Registrera dig genom socialt media',
     'social_registration_text' => 'Registrera dig och logga in genom en annan tjänst.',
 
@@ -40,7 +40,7 @@ return [
     'register_confirm' => 'Vänligen kontrollera din mail och klicka på bekräftelselänken för att få tillgång till :appName.',
     'registrations_disabled' => 'Registrering är för närvarande avstängd',
     'registration_email_domain_invalid' => 'Den e-postadressen har inte tillgång till den här applikationen',
-    'register_success' => 'Tack för din registrering! Du är nu registerad och inloggad.',
+    'register_success' => 'Tack för din registrering! Du är nu registrerad och inloggad.',
 
     // Login auto-initiation
     'auto_init_starting' => 'Försöker Logga In',
@@ -55,22 +55,22 @@ return [
     'reset_password_success' => 'Ditt lösenord har återställts.',
     'email_reset_subject' => 'Återställ ditt lösenord till :appName',
     'email_reset_text' => 'Du får detta mail eftersom vi fått en begäran om att återställa lösenordet till ditt konto.',
-    'email_reset_not_requested' => 'Om du inte begärt att få ditt lösenord återställt behöver du inte göra någonting',
+    'email_reset_not_requested' => 'Om du inte har begärt att få ditt lösenord återställt behöver du inte göra något mer.',
 
     // Email Confirmation
     'email_confirm_subject' => 'Bekräfta din e-post på :appName',
     'email_confirm_greeting' => 'Tack för att du gått med i :appName!',
     'email_confirm_text' => 'Vänligen bekräfta din e-postadress genom att klicka på knappen nedan:',
     'email_confirm_action' => 'Bekräfta e-post',
-    'email_confirm_send_error' => 'E-posten behöver bekräftas men systemet kan inte skicka mail. Kontakta adminstratören för att kontrollera att allt är konfigurerat korrekt.',
+    'email_confirm_send_error' => 'E-postadressen måste bekräftas, men systemet kunde inte skicka meddelandet. Kontakta administratören.',
     'email_confirm_success' => 'Din e-postadress har bekräftats! Du bör nu kunna logga in med denna e-postadress.',
-    'email_confirm_resent' => 'Bekräftelsemailet har skickats på nytt, kolla din mail',
+    'email_confirm_resent' => 'Bekräftelsemeddelandet har skickats på nytt. Kontrollera din inkorg.',
     'email_confirm_thanks' => 'Tack för att du bekräftade!',
     'email_confirm_thanks_desc' => 'Vänta en stund medan din bekräftelse hanteras. Om du inte omdirigeras efter 3 sekunder tryck på "Fortsätt" länken nedan för att fortsätta.',
 
-    'email_not_confirmed' => 'E-posadress ej bekräftad',
+    'email_not_confirmed' => 'E-postadress inte bekräftad',
     'email_not_confirmed_text' => 'Din e-postadress har inte bekräftats ännu.',
-    'email_not_confirmed_click_link' => 'Vänligen klicka på länken i det mail du fick strax efter att du registerade dig.',
+    'email_not_confirmed_click_link' => 'Klicka på länken i det mejl som skickades strax efter att du registrerade dig.',
     'email_not_confirmed_resend' => 'Om du inte hittar mailet kan du begära en ny bekräftelse genom att fylla i formuläret nedan.',
     'email_not_confirmed_resend_button' => 'Skicka bekräftelse på nytt',
 

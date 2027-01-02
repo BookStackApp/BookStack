@@ -15,7 +15,7 @@ return [
     'comment_mention_intro' => 'Du har blitt nevnt i en kommentar på :appName:',
 
     'detail_page_name' => 'Sidenavn:',
-    'detail_page_path' => 'Side bane:',
+    'detail_page_path' => 'Sidesti:',
     'detail_commenter' => 'Kommentar fra:',
     'detail_comment' => 'Kommentar:',
     'detail_created_by' => 'Opprettet av:',

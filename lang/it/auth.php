@@ -85,8 +85,8 @@ return [
     'user_invite_success_login' => 'Password impostata, ora dovresti essere in grado di effettuare il login utilizzando la password impostata per accedere a :appName!',
 
     // Session
-    'session_refreshing' => 'Refreshing session...',
-    'session_refreshing_desc' => 'Your login session is being refreshed. This tab should close automatically once complete.',
+    'session_refreshing' => 'Aggiornamento sessione...',
+    'session_refreshing_desc' => 'La tua sessione di accesso viene aggiornata. Questa scheda dovrebbe chiudersi automaticamente una volta completata l\'operazione.',
 
     // Multi-factor Authentication
     'mfa_setup' => 'Imposta autenticazione multi-fattore',

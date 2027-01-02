@@ -43,7 +43,7 @@ return [
         'array'   => ':attribute måste ha mer än :value objekt.',
     ],
     'gte'                  => [
-        'numeric' => ':attribute måste vara större än eller likamed :value.',
+        'numeric' => ':attribute måste vara större än eller lika med :value.',
         'file'    => ':attribute måste vara större än eller lika med :value kilobytes.',
         'string'  => ':attribute måste vara större än eller lika med :value tecken.',
         'array'   => ':attribute måste ha :value objekt eller mer.',
@@ -52,7 +52,7 @@ return [
     'image'                => ':attribute måste vara en bild.',
     'image_extension'      => ':attribute måste ha ett giltigt filtillägg.',
     'in'                   => 'Vald :attribute är ogiltigt.',
-    'integer'              => ':attribute måste vara en integer.',
+    'integer'              => ':attribute måste vara ett heltal.',
     'ip'                   => ':attribute måste vara en giltig IP-adress.',
     'ipv4'                 => ':attribute måste vara en giltig IPv4-adress.',
     'ipv6'                 => ':attribute måste vara en giltig IPv6-adress.',
@@ -64,7 +64,7 @@ return [
         'array'   => ':attribute måste ha mindre än :value objekt.',
     ],
     'lte'                  => [
-        'numeric' => ':attribute måste vara mindre än eller lika :value.',
+        'numeric' => ':attribute måste vara mindre än eller lika med :value.',
         'file'    => ':attribute måste vara mindre än eller lika med :value kilobytes.',
         'string'  => ':attribute måste vara mindre än eller lika med :value tecken.',
         'array'   => ':attribute får inte innehålla mer än :max objekt.',
@@ -82,7 +82,7 @@ return [
         'string'  => ':attribute måste vara minst :min tecken.',
         'array'   => ':attribute måste ha minst :min poster.',
     ],
-    'not_in'               => 'Vald :attribute är inte giltig',
+    'not_in'               => 'Det valda värdet för :attribute är ogiltigt.',
     'not_regex'            => 'Formatet på :attribute är ogiltigt.',
     'numeric'              => ':attribute måste vara ett nummer.',
     'regex'                => ':attribute har ett ogiltigt format.',
@@ -103,7 +103,7 @@ return [
     'string'               => ':attribute måste vara en sträng.',
     'timezone'             => ':attribute måste vara en giltig tidszon.',
     'totp'                 => 'Den angivna koden är inte giltig eller har löpt ut.',
-    'unique'               => ':attribute är upptaget',
+    'unique'               => ':attribute används redan.',
     'url'                  => 'Formatet på :attribute är ogiltigt.',
     'uploaded'             => 'Filen kunde inte laddas upp. Servern kanske inte tillåter filer med denna storlek.',
 
@@ -111,7 +111,7 @@ return [
     'zip_file_size' => 'Filen :attribute får inte överstiga :size MB.',
     'zip_file_mime' => ':attribute måste referera till en fil av typen :validTypes, hittade :foundType.',
     'zip_model_expected' => 'Dataobjekt förväntades men ":type" hittades.',
-    'zip_unique' => ':attribute måste referera till en fil inom ZIP-filen.',
+    'zip_unique' => ':attribute måste vara unikt för objekttypen.',
     'zip_files_total_size' => 'Den totala storleken på alla filer i importen får inte vara större än :storlek MB',
 
     // Custom validation lines

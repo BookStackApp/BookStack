@@ -27,7 +27,7 @@ return [
     'image_delete_confirm_text' => 'Är du säker på att du vill radera denna bild?',
     'image_select_image' => 'Välj bild',
     'image_dropzone' => 'Släpp bilder här eller klicka för att ladda upp',
-    'image_dropzone_drop' => 'Släpp filer här för att ladda upp dem',
+    'image_dropzone_drop' => 'Släpp bilder här för att ladda upp dem',
     'images_deleted' => 'Bilder borttagna',
     'image_preview' => 'Förhandsgranskning',
     'image_upload_success' => 'Bilden har laddats upp',

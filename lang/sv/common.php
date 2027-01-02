@@ -12,7 +12,7 @@ return [
     'save' => 'Spara',
     'continue' => 'Fortsätt',
     'select' => 'Välj',
-    'toggle_all' => 'Ändra alla',
+    'toggle_all' => 'Växla alla',
     'more' => 'Mer',
 
     // Form Labels
@@ -20,7 +20,7 @@ return [
     'description' => 'Beskrivning',
     'role' => 'Roll',
     'cover_image' => 'Omslagsbild',
-    'cover_image_description' => 'Denna bild bör vara ungefär 440x250px även om den kommer att vara flexibelt skalad och beskuren för att passa användargränssnittet i olika scenarier där så krävs, kommer faktiska visningsmått att skilja sig.',
+    'cover_image_description' => 'Bilden bör vara ungefär 440 × 250 pixlar, även om storleken är flexibel.',
 
     // Actions
     'actions' => 'Åtgärder',
@@ -69,7 +69,7 @@ return [
     // Misc
     'deleted_user' => 'Borttagen användare',
     'no_activity' => 'Ingen aktivitet att visa',
-    'no_items' => 'Inga tillgängliga föremål',
+    'no_items' => 'Inga objekt tillgängliga',
     'back_to_top' => 'Tillbaka till toppen',
     'skip_to_main_content' => 'Hoppa till huvudinnehåll',
     'toggle_details' => 'Växla detaljer',
